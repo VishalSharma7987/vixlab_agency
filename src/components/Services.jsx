@@ -1,72 +1,66 @@
+import Icon from './Icon'
+
 const services = [
   {
-    icon: '🌐',
+    icon: 'monitor',
     title: 'Website Design & Development',
-    desc: 'We craft stunning, high-performance websites tailored to your brand. From landing pages to complex web apps — pixel-perfect, fast, and SEO-optimized.',
+    desc: 'Marketing sites, dashboards and full web apps. Built to load fast, rank well, and stay easy to update once we hand it over.',
     tags: ['React', 'Next.js', 'WordPress', 'Webflow'],
     color1: '#6366f1',
     color2: '#8b5cf6',
     bg: 'rgba(99,102,241,0.1)',
   },
   {
-    icon: '📱',
+    icon: 'smartphone',
     title: 'Mobile App Development',
-    desc: 'Cross-platform mobile apps for iOS and Android built with React Native. Smooth UX, powerful features, and seamless performance on all devices.',
+    desc: 'One codebase, both stores. We build in React Native so you are not paying twice for the same feature, and we handle release and review.',
     tags: ['React Native', 'Flutter', 'iOS', 'Android'],
     color1: '#06b6d4',
     color2: '#3b82f6',
     bg: 'rgba(6,182,212,0.1)',
   },
   {
-    icon: '🎨',
+    icon: 'pen',
     title: 'UI/UX Design',
-    desc: 'Beautiful, intuitive interfaces that users love. We design comprehensive product experiences from wireframes to polished, production-ready designs.',
+    desc: 'Wireframes, prototypes and a design system your developers can actually build from. We design in Figma and stay involved through build.',
     tags: ['Figma', 'Prototyping', 'Research', 'Design Systems'],
     color1: '#ec4899',
     color2: '#f43f5e',
     bg: 'rgba(236,72,153,0.1)',
   },
   {
-    icon: '📣',
+    icon: 'megaphone',
     title: 'Social Media Management',
-    desc: 'Full-stack social media strategy, content creation, and growth hacking. Build a powerful online presence and connect with your audience.',
+    desc: 'Content calendars, creative and paid campaigns for teams that do not have someone in-house. Monthly reporting on what worked.',
     tags: ['Strategy', 'Content', 'Analytics', 'Ads'],
     color1: '#f59e0b',
     color2: '#ef4444',
     bg: 'rgba(245,158,11,0.1)',
   },
   {
-    icon: '🎬',
-    title: '3D Video & Animation',
-    desc: 'Captivating 3D animations, product videos, explainer reels, and motion graphics that bring your brand to life and drive conversions.',
-    tags: ['3D', 'After Effects', 'Motion', 'Blender'],
-    color1: '#8b5cf6',
-    color2: '#ec4899',
-    bg: 'rgba(139,92,246,0.1)',
-  },
-  {
-    icon: '🤖',
+    icon: 'cpu',
     title: 'AI Agents & Automation',
-    desc: 'Custom AI agents, chatbots, and LLM-powered tools built to automate complex business workflows and supercharge your team\'s productivity.',
-    tags: ['GPT-4', 'LangChain', 'AutoGen', 'Python'],
+    desc: 'Support agents, internal assistants and document tooling built on the OpenAI and Claude APIs. Scoped around one job first, then expanded.',
+    tags: ['LLM APIs', 'LangChain', 'RAG', 'Python'],
     color1: '#10b981',
     color2: '#06b6d4',
     bg: 'rgba(16,185,129,0.1)',
   },
   {
-    icon: '⚡',
+    icon: 'workflow',
     title: 'n8n Workflow Automation',
-    desc: 'Powerful no-code to full-code automation using n8n. Connect your tools, automate repetitive tasks, and build intelligent business workflows.',
+    desc: 'The repetitive work between your CRM, inbox, invoicing and spreadsheets, handled by a workflow instead of a person. Self-hosted or cloud.',
     tags: ['n8n', 'Zapier', 'APIs', 'Integrations'],
     color1: '#f59e0b',
     color2: '#10b981',
     bg: 'rgba(245,158,11,0.08)',
   },
   {
-    icon: '🛡️',
+    icon: 'shield',
     title: 'Complete IT Support',
-    desc: 'End-to-end technical support — cloud infrastructure, server management, cybersecurity, and ongoing maintenance. Your tech partner 24/7.',
+    desc: 'Hosting, servers, backups, security patches and the small fixes nobody wants to own. Monthly retainer, one person who knows your setup.',
     tags: ['Cloud', 'DevOps', 'Security', 'Support'],
+    wide: true,
     color1: '#3b82f6',
     color2: '#6366f1',
     bg: 'rgba(59,130,246,0.1)',
@@ -80,10 +74,10 @@ export default function Services() {
         <div className="section-header">
           <div className="section-label"><span>◈</span> What We Do</div>
           <h2 className="section-title">
-            End-to-End <span className="gradient-text">Tech Solutions</span>
+            Services we <span className="gradient-text">actually deliver</span>
           </h2>
           <p className="section-description">
-            From concept to launch, we deliver every layer of your digital stack — design, development, automation, and support.
+            Seven things, done properly. If a project needs something outside this list, we will tell you and point you to someone better.
           </p>
         </div>
 
@@ -91,7 +85,7 @@ export default function Services() {
           {services.map((service, i) => (
             <div
               key={i}
-              className="glass-card service-card"
+              className={`glass-card service-card${service.wide ? ' service-card--wide' : ''}`}
               id={`service-card-${i}`}
               style={{
                 '--card-color1': service.color1,
@@ -102,7 +96,7 @@ export default function Services() {
                 className="service-icon-wrap"
                 style={{ background: service.bg }}
               >
-                <span style={{ fontSize: '1.5rem' }}>{service.icon}</span>
+                <Icon name={service.icon} size={24} color={service.color1} />
               </div>
 
               <div className="service-title">{service.title}</div>

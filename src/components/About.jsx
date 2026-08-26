@@ -1,18 +1,18 @@
 export default function About() {
   const values = [
-    'Client-First Approach',
-    'Cutting-Edge Tech',
-    'Agile Delivery',
-    'Pixel-Perfect Design',
-    'On-Time Shipping',
-    'Post-Launch Support',
+    'Direct communication',
+    'Proven, boring tech',
+    'Weekly demos',
+    'Design that ships',
+    'Honest timelines',
+    'Support after launch',
   ]
 
   const milestones = [
-    { year: '2022', text: 'VixLabs Founded' },
-    { year: '2023', text: 'Expanded to AI & Automation' },
-    { year: '2024', text: '50+ Projects Delivered' },
-    { year: '2025', text: 'Full-Service Global Agency' },
+    { year: '2022', text: 'Started as two freelancers' },
+    { year: '2023', text: 'Took on our first automation work' },
+    { year: '2024', text: 'Crossed 50 delivered projects' },
+    { year: '2025', text: 'Team of eight, still no middlemen' },
   ]
 
   return (
@@ -27,7 +27,7 @@ export default function About() {
                   <div className="about-avatar">VS</div>
                   <div style={{ textAlign: 'center' }}>
                     <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: '1.1rem', color: '#f8fafc' }}>VixLabs Agency</div>
-                    <div style={{ fontSize: '0.85rem', color: '#64748b', marginTop: 4 }}>Premier Tech Solutions</div>
+                    <div style={{ fontSize: '0.85rem', color: '#64748b', marginTop: 4 }}>Pune, India</div>
                   </div>
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center', padding: '0 20px' }}>
                     {['Web Dev', 'AI Builder', 'UI/UX', 'Automation'].map(skill => (
@@ -66,7 +66,7 @@ export default function About() {
 
             <div className="about-exp-badge">
               <div className="about-exp-number">3+</div>
-              <div className="about-exp-text">Years of<br/>Excellence</div>
+              <div className="about-exp-text">Years<br/>in business</div>
             </div>
           </div>
 
@@ -77,17 +77,17 @@ export default function About() {
                 <span>◈</span> About VixLabs
               </div>
               <h2 className="section-title">
-                Turning Ideas Into<br />
-                <span className="gradient-text">Digital Reality</span>
+                Turning ideas into<br />
+                <span className="gradient-text">working products</span>
               </h2>
             </div>
 
             <p className="about-description">
-              VixLabs is a elite technology agency dedicated to building high-performance digital products. We are a collective of designers, developers, and AI architects who partner with forward-thinking brands to solve complex challenges through code and creativity.
+              VixLabs started in 2022 with two people and a shared frustration: too much agency work was slow, over-promised and thin once you looked under the hood. We are eight now, and that is still the thing we try hardest not to become.
             </p>
 
             <p className="about-description">
-              Our mission is simple: deliver premium technology solutions that help businesses compete in the digital age. From sleek websites to AI-powered automation workflows, we bring technical excellence and creative vision to every project.
+              We work with founders and small teams who need a product built well and explained clearly. You talk to the people writing the code, you see progress every week, and nothing gets shipped that we would not be happy to maintain ourselves.
             </p>
 
             <div className="about-values">
@@ -105,14 +105,14 @@ export default function About() {
                 onClick={() => document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' })}
                 id="about-cta-primary"
               >
-                Work With Us
+                Work with us
               </button>
               <button
                 className="btn btn-secondary"
                 onClick={() => document.querySelector('#portfolio').scrollIntoView({ behavior: 'smooth' })}
                 id="about-cta-secondary"
               >
-                See Our Work
+                See our work
               </button>
             </div>
           </div>

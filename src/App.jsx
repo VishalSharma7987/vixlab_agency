@@ -8,7 +8,6 @@ import Portfolio from './components/Portfolio'
 import Process from './components/Process'
 import Testimonials from './components/Testimonials'
 import CTASection from './components/CTASection'
-import Founder from './components/Founder'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import './index.css'
@@ -52,7 +51,6 @@ function App() {
         <Process />
         <Testimonials />
         <CTASection />
-        <Founder />
         <Contact />
       </main>
       <Footer />

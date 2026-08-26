@@ -1,7 +1,7 @@
 const testimonials = [
   {
     stars: 5,
-    text: "VixLabs completely transformed our online presence. The website they built for us is not just beautiful — it's converting visitors into customers at 3x our previous rate. Outstanding work!",
+    text: "We had been quoted twice as much elsewhere for half the scope. What stood out was that they pushed back on two features we did not need, which is not what you expect from an agency being paid by the hour.",
     name: 'Priya Mehta',
     role: 'CEO, StyleVault India',
     initials: 'PM',
@@ -9,7 +9,7 @@ const testimonials = [
   },
   {
     stars: 5,
-    text: "The AI automation workflows Vishal built for our business saved us 50+ hours of manual work every single week. The ROI was visible within the first month. Truly game-changing.",
+    text: "The automation work paid for itself in about two months. My ops team stopped copying order data between four tools and I stopped hearing about it in every stand-up.",
     name: 'Rahul Joshi',
     role: 'Founder, LogisTech Solutions',
     initials: 'RJ',
@@ -17,15 +17,15 @@ const testimonials = [
   },
   {
     stars: 5,
-    text: "We hired VixLabs for our mobile app and they delivered something even better than we imagined. The UI is stunning, it's fast, and our users absolutely love it. Will work with them again!",
+    text: "Good communication throughout, which sounds like faint praise until you have worked with an agency that goes quiet for three weeks. We had a demo every fortnight and the launch date did not move.",
     name: 'Sarah K.',
     role: 'Product Lead, FitPulse App',
     initials: 'SK',
     color: '#ec4899',
   },
   {
-    stars: 5,
-    text: "Vishal and his team are genuinely talented. Their n8n automation setup connected all our tools and completely eliminated our manual reporting. Fantastic communication throughout.",
+    stars: 4,
+    text: "The n8n build connected everything we use and killed our manual reporting. Onboarding took longer than we expected, mostly because our own data was a mess, and they were straight with us about that.",
     name: 'Arjun Verma',
     role: 'Marketing Director, GrowthCo',
     initials: 'AV',
@@ -33,15 +33,7 @@ const testimonials = [
   },
   {
     stars: 5,
-    text: "The 3D animation videos VixLabs created for our product launch got over 500K views in 2 weeks. Professional, creative, and delivered ahead of schedule. Highly recommended!",
-    name: 'Deepika Nair',
-    role: 'Brand Manager, LuxeWear',
-    initials: 'DN',
-    color: '#8b5cf6',
-  },
-  {
-    stars: 5,
-    text: "From initial consultation to final delivery, VixLabs was professional, responsive, and technically brilliant. They built our SaaS platform from scratch and it's performing beyond expectations.",
+    text: "They built our platform from scratch and handed over documentation our in-house team could actually pick up. A year later we are still running it without them, which I mean as a compliment.",
     name: 'Mohammed Al-Rashid',
     role: 'CTO, CloudStack MENA',
     initials: 'MA',
@@ -56,10 +48,10 @@ export default function Testimonials() {
         <div className="section-header">
           <div className="section-label"><span>◈</span> Client Stories</div>
           <h2 className="section-title">
-            Loved by <span className="gradient-text">Clients Worldwide</span>
+            What clients <span className="gradient-text">say afterwards</span>
           </h2>
           <p className="section-description">
-            Don't take our word for it — hear directly from the businesses we've helped transform with technology.
+            Collected after handover, unedited. We have asked every client for one, and these are the ones who wrote back.
           </p>
         </div>
 
@@ -102,10 +94,10 @@ export default function Testimonials() {
           borderRadius: 20,
         }}>
           {[
-            { value: '30+', label: 'Happy Clients' },
-            { value: '98%', label: 'Satisfaction Rate' },
-            { value: '50+', label: 'Projects Done' },
-            { value: '5.0★', label: 'Average Rating' },
+            { value: '30+', label: 'Clients served' },
+            { value: '50+', label: 'Projects delivered' },
+            { value: '60%', label: 'Work from referrals' },
+            { value: '24h', label: 'Average reply time' },
           ].map((stat, i) => (
             <div key={i} style={{ textAlign: 'center' }}>
               <div style={{

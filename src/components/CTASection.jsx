@@ -1,3 +1,5 @@
+import Icon from './Icon'
+
 export default function CTASection() {
   const handleContact = () => {
     document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' })
@@ -32,31 +34,31 @@ export default function CTASection() {
           <div style={{ position: 'relative', zIndex: 1 }}>
             <div className="section-label" style={{ margin: '0 auto 20px' }}>
               <span className="glow-dot"></span>
-              Limited Spots Available
+              Booking projects for next month
             </div>
 
             <h2 className="cta-title">
-              Ready to Build Something{' '}
-              <span className="gradient-text">Extraordinary?</span>
+              Got something{' '}
+              <span className="gradient-text">you need built?</span>
             </h2>
 
             <p className="cta-desc">
-              Join 30+ businesses that trust VixLabs to deliver world-class digital products. Let's turn your vision into a product that dominates your market.
+              Tell us what you are trying to do and we will come back with an honest view on scope, timeline and cost. If we are not the right fit, we will say that too.
             </p>
 
             <div className="cta-actions">
               <button id="cta-start-project" className="btn btn-primary" onClick={handleContact} style={{ fontSize: '1rem', padding: '16px 32px' }}>
-                🚀 Start Your Project Today
+                Start a project
               </button>
               <a
-                href="https://wa.me/919876543210"
+                href="https://wa.me/917987693324"
                 id="cta-whatsapp"
                 className="btn btn-secondary"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ fontSize: '1rem', padding: '16px 32px' }}
               >
-                💬 Chat on WhatsApp
+                Message on WhatsApp
               </a>
             </div>
 
@@ -68,11 +70,11 @@ export default function CTASection() {
               flexWrap: 'wrap',
             }}>
               {[
-                { icon: '✅', text: 'Free Consultation' },
-                { icon: '⚡', text: 'Fast Turnaround' },
-                { icon: '🔒', text: 'NDA Protected' },
-                { icon: '💰', text: 'Flexible Pricing' },
-              ].map((item, i) => (
+                'First call is free',
+                'NDA on request',
+                'Fixed price or hourly, your call',
+                'You own the code',
+              ].map((text, i) => (
                 <div key={i} style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -80,8 +82,8 @@ export default function CTASection() {
                   fontSize: '0.875rem',
                   color: '#64748b',
                 }}>
-                  <span>{item.icon}</span>
-                  <span>{item.text}</span>
+                  <Icon name="check" size={15} color="#10b981" strokeWidth={2} />
+                  <span>{text}</span>
                 </div>
               ))}
             </div>

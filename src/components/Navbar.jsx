@@ -51,11 +51,11 @@ export default function Navbar() {
             <div className="navbar-actions">
               <a href="#contact" className="btn btn-secondary navbar-cta"
                 onClick={(e) => { e.preventDefault(); handleNavClick('#contact') }}>
-                Let's Talk
+                Let's talk
               </a>
               <a href="#contact" className="btn btn-primary navbar-cta"
                 onClick={(e) => { e.preventDefault(); handleNavClick('#contact') }}>
-                Start Project ↗
+                Start a project
               </a>
             </div>
 
@@ -91,7 +91,7 @@ export default function Navbar() {
           onClick={(e) => { e.preventDefault(); handleNavClick('#contact') }}
           style={{ marginTop: '16px' }}
         >
-          Start Your Project →
+          Start a project
         </a>
       </div>
     </>

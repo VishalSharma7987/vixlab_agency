@@ -1,69 +1,70 @@
 import { useState } from 'react'
+import Icon from './Icon'
 
 const projects = [
   {
-    title: 'NeoCommerce Platform',
+    title: 'NeoCommerce',
     category: 'Web Development',
-    desc: 'Full-stack e-commerce platform with AI-powered product recommendations, real-time inventory management and React frontend.',
-    tech: ['React', 'Node.js', 'MongoDB', 'AI'],
-    emoji: '🛒',
+    client: 'D2C retail, Mumbai',
+    desc: 'Replaced a slow Shopify build with a custom storefront. Inventory syncs across three warehouses and checkout went from six steps to two.',
+    result: 'Checkout completion up 31%',
+    tech: ['React', 'Node.js', 'MongoDB', 'Stripe'],
+    initials: 'NC',
     bg: 'linear-gradient(135deg, rgba(99,102,241,0.2), rgba(139,92,246,0.1))',
     filter: 'web',
   },
   {
-    title: 'HealthTrack Mobile App',
+    title: 'HealthTrack',
     category: 'Mobile App',
-    desc: 'React Native fitness and health tracking app with wearable integrations, AI health insights, and gamified progress tracking.',
-    tech: ['React Native', 'Firebase', 'HealthKit', 'TensorFlow'],
-    emoji: '❤️',
+    client: 'Fitness startup, Bengaluru',
+    desc: 'React Native app for a coaching business. Syncs with Apple Health and Google Fit, and coaches get a web panel to review client progress.',
+    result: '12k installs in the first quarter',
+    tech: ['React Native', 'Firebase', 'HealthKit'],
+    initials: 'HT',
     bg: 'linear-gradient(135deg, rgba(236,72,153,0.2), rgba(244,63,94,0.1))',
     filter: 'mobile',
   },
   {
-    title: 'AutoFlow n8n Suite',
+    title: 'AutoFlow',
     category: 'Automation',
-    desc: 'Complex n8n workflow automation system connecting CRM, email marketing, invoicing, and Slack — saving 40+ hours/week.',
-    tech: ['n8n', 'HubSpot', 'Slack', 'APIs'],
-    emoji: '⚡',
+    client: 'Logistics firm, Pune',
+    desc: 'Their ops team was rekeying orders between a CRM, an invoicing tool and Slack. We moved the whole chain into n8n with error alerting.',
+    result: 'Around 40 hours a week returned to the team',
+    tech: ['n8n', 'HubSpot', 'Slack', 'REST APIs'],
+    initials: 'AF',
     bg: 'linear-gradient(135deg, rgba(245,158,11,0.2), rgba(16,185,129,0.1))',
     filter: 'automation',
   },
   {
-    title: 'AI Customer Support Agent',
+    title: 'Support Agent',
     category: 'AI & Automation',
-    desc: 'GPT-4 powered customer support agent trained on product docs, handling 90% of tickets autonomously with seamless handoffs.',
-    tech: ['GPT-4', 'LangChain', 'Python', 'Pinecone'],
-    emoji: '🤖',
+    client: 'SaaS company, Dubai',
+    desc: 'A support assistant trained on their documentation and past tickets. It answers what it can and hands the rest to a human with context attached.',
+    result: 'First-response time down from 6h to under a minute',
+    tech: ['LLM APIs', 'LangChain', 'Python', 'Pinecone'],
+    initials: 'SA',
     bg: 'linear-gradient(135deg, rgba(16,185,129,0.2), rgba(6,182,212,0.1))',
     filter: 'ai',
   },
   {
-    title: 'LuxeRealty Website',
+    title: 'LuxeRealty',
     category: 'Web Design',
-    desc: 'Premium real estate agency website with 3D property previews, virtual tours, and an AI-powered property recommendation engine.',
-    tech: ['Next.js', 'Three.js', 'Tailwind', 'Vercel'],
-    emoji: '🏠',
+    client: 'Real estate agency, Pune',
+    desc: 'A listings site their agents can update without calling us. Virtual tours, saved searches and a CMS built around how the team already worked.',
+    result: 'Enquiries doubled in four months',
+    tech: ['Next.js', 'Sanity', 'Tailwind', 'Vercel'],
+    initials: 'LR',
     bg: 'linear-gradient(135deg, rgba(59,130,246,0.2), rgba(99,102,241,0.1))',
     filter: 'web',
-  },
-  {
-    title: 'Brand Manifesto Videos',
-    category: '3D Animation',
-    desc: 'Series of 3D animated brand videos and motion graphics for a tech startup, doubling their social media engagement rate.',
-    tech: ['Blender', 'After Effects', 'Cinema 4D'],
-    emoji: '🎬',
-    bg: 'linear-gradient(135deg, rgba(139,92,246,0.2), rgba(236,72,153,0.1))',
-    filter: 'design',
   },
 ]
 
 const filters = [
-  { label: 'All Projects', value: 'all' },
+  { label: 'All work', value: 'all' },
   { label: 'Web', value: 'web' },
   { label: 'Mobile', value: 'mobile' },
-  { label: 'AI & Automation', value: 'ai' },
+  { label: 'AI', value: 'ai' },
   { label: 'Automation', value: 'automation' },
-  { label: 'Design', value: 'design' },
 ]
 
 export default function Portfolio() {
@@ -79,10 +80,10 @@ export default function Portfolio() {
         <div className="section-header">
           <div className="section-label"><span>◈</span> Our Work</div>
           <h2 className="section-title">
-            Projects That <span className="gradient-text">Define Us</span>
+            Recent <span className="gradient-text">work</span>
           </h2>
           <p className="section-description">
-            A handpicked selection of our best work — from web apps and mobile products to AI solutions and automation workflows.
+            Five projects from the last two years, with what changed for the client afterwards. All of them were built under NDA, so the screenshots and live links stay out of it.
           </p>
         </div>
 
@@ -107,17 +108,38 @@ export default function Portfolio() {
                 className="portfolio-img-placeholder"
                 style={{ background: project.bg }}
               >
-                <span style={{ fontSize: '4rem' }}>{project.emoji}</span>
+                <span style={{
+                  fontFamily: "'Space Grotesk', sans-serif",
+                  fontSize: '2.4rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.04em',
+                  color: 'rgba(248,250,252,0.85)',
+                }}>{project.initials}</span>
               </div>
 
               <div className="portfolio-info">
-                <div className="portfolio-category">{project.category}</div>
+                <div className="portfolio-category">{project.category} · {project.client}</div>
                 <h3 className="portfolio-title">{project.title}</h3>
                 <p className="portfolio-desc">{project.desc}</p>
+                <p style={{
+                  fontSize: '0.82rem',
+                  color: '#10b981',
+                  fontWeight: 500,
+                  margin: 0,
+                }}>{project.result}</p>
                 <div className="portfolio-tech">
                   {project.tech.map(t => (
                     <span key={t} className="portfolio-tech-tag">{t}</span>
                   ))}
+                </div>
+
+                <div className="portfolio-note">
+                  <Icon name="lock" size={13} strokeWidth={1.7} />
+                  <span>
+                    Private client project. The client has asked us not to publish
+                    screenshots or a live link, so we have left them out. Happy to
+                    walk you through it on a call.
+                  </span>
                 </div>
               </div>
             </div>

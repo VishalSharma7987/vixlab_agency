@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import Icon from './Icon'
 
 export default function Hero() {
   const progressRef = useRef(null)
@@ -35,19 +36,19 @@ export default function Hero() {
           <div className="hero-text">
             <div className="hero-badge">
               <span className="glow-dot"></span>
-              Full-Service Tech Agency — Pune, India
+              Pune, India · Taking on new projects
             </div>
 
             <h1 className="hero-title">
-              We Build{' '}
-              <span className="shimmer-text">Digital</span>
+              We design and build{' '}
+              <span className="shimmer-text">software</span>
               <br />
-              Products That{' '}
-              <span className="gradient-text">Inspire</span>
+              businesses{' '}
+              <span className="gradient-text">depend on</span>
             </h1>
 
             <p className="hero-desc">
-              VixLabs is a premium technology agency delivering cutting-edge web apps, mobile solutions, AI automation, and world-class design to businesses worldwide.
+              VixLabs is a technology studio in Pune. We build websites, mobile apps and automation systems for growing companies, and we stay involved long after launch.
             </p>
 
             <div className="hero-actions">
@@ -56,22 +57,23 @@ export default function Hero() {
                 className="btn btn-primary"
                 onClick={() => handleScroll('#contact')}
               >
-                🚀 Start Your Project
+                Start a project
               </button>
               <button
                 id="hero-view-work"
                 className="btn btn-secondary"
                 onClick={() => handleScroll('#portfolio')}
               >
-                View Our Work ↓
+                See our work
+                <Icon name="arrowDown" size={16} style={{ marginLeft: 8, verticalAlign: '-3px' }} />
               </button>
             </div>
 
             <div className="hero-stats">
               {[
-                { value: '50+', label: 'Projects Delivered' },
-                { value: '30+', label: 'Happy Clients' },
-                { value: '5★', label: 'Avg. Rating' },
+                { value: '50+', label: 'Projects shipped' },
+                { value: '30+', label: 'Clients served' },
+                { value: '3 yrs', label: 'In business' },
               ].map(stat => (
                 <div key={stat.label} className="hero-stat">
                   <span className="hero-stat-value">{stat.value}</span>
@@ -86,22 +88,20 @@ export default function Hero() {
             <div className="hero-card-main" ref={progressRef}>
               <div className="hero-card-header">
                 <div className="hero-card-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                  </svg>
+                  <Icon name="trending" size={20} color="white" strokeWidth={2} />
                 </div>
                 <div>
-                  <div className="hero-card-title">Project Dashboard</div>
-                  <div className="hero-card-subtitle">VixLabs Analytics</div>
+                  <div className="hero-card-title">The studio right now</div>
+                  <div className="hero-card-subtitle">Updated this quarter</div>
                 </div>
               </div>
 
               <div className="hero-stats-grid">
                 {[
-                  { value: '98%', label: 'Client Satisfaction' },
-                  { value: '50+', label: 'Live Projects' },
-                  { value: '24/7', label: 'Support' },
-                  { value: '3x', label: 'Avg Growth' },
+                  { value: '8', label: 'Active projects' },
+                  { value: '50+', label: 'Delivered' },
+                  { value: '24h', label: 'Reply time' },
+                  { value: '2022', label: 'Founded' },
                 ].map(item => (
                   <div key={item.label} className="hero-mini-stat">
                     <div className="hero-mini-stat-value">{item.value}</div>
@@ -110,10 +110,21 @@ export default function Hero() {
                 ))}
               </div>
 
+              <div style={{
+                fontSize: '0.7rem',
+                textTransform: 'uppercase',
+                letterSpacing: '0.08em',
+                color: '#475569',
+                fontWeight: 600,
+                marginBottom: 2,
+              }}>
+                Where our work goes
+              </div>
+
               {[
-                { label: 'Web Development', pct: '92%' },
-                { label: 'UI/UX Design', pct: '88%' },
-                { label: 'AI Automation', pct: '85%' },
+                { label: 'Web & product build', pct: '45%' },
+                { label: 'Automation & AI', pct: '30%' },
+                { label: 'Design & mobile', pct: '25%' },
               ].map(item => (
                 <div key={item.label} className="hero-progress-item">
                   <div className="hero-progress-header">
@@ -134,15 +145,15 @@ export default function Hero() {
             {/* Floating Badges */}
             <div className="hero-floating-badge hero-floating-badge-1">
               <span style={{ color: '#10b981' }}>●</span>
-              <span style={{ color: '#94a3b8' }}>React + Vite</span>
+              <span style={{ color: '#94a3b8' }}>React + Node</span>
             </div>
             <div className="hero-floating-badge hero-floating-badge-2">
-              <span>🤖</span>
-              <span style={{ color: '#94a3b8' }}>AI-Powered</span>
+              <Icon name="cpu" size={14} color="#94a3b8" />
+              <span style={{ color: '#94a3b8' }}>AI integrations</span>
             </div>
             <div className="hero-floating-badge hero-floating-badge-3">
-              <span>⚡</span>
-              <span style={{ color: '#94a3b8' }}>n8n Automation</span>
+              <Icon name="workflow" size={14} color="#94a3b8" />
+              <span style={{ color: '#94a3b8' }}>n8n workflows</span>
             </div>
           </div>
         </div>

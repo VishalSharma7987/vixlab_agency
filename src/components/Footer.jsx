@@ -16,15 +16,14 @@ export default function Footer() {
     { label: 'UI/UX Design', href: '#services' },
     { label: 'AI Agents & Automation', href: '#services' },
     { label: 'n8n Workflow Automation', href: '#services' },
-    { label: '3D Video & Animation', href: '#services' },
+    { label: 'IT Support & Hosting', href: '#services' },
   ]
 
   const socialLinks = [
     { label: 'in', title: 'LinkedIn', href: '#' },
     { label: 'gh', title: 'GitHub', href: '#' },
-    { label: 'tw', title: 'Twitter', href: '#' },
+    { label: 'x', title: 'X', href: '#' },
     { label: 'ig', title: 'Instagram', href: '#' },
-    { label: 'yt', title: 'YouTube', href: '#' },
   ]
 
   const scrollTo = (href) => {
@@ -59,7 +58,7 @@ export default function Footer() {
               </span>
             </a>
             <p className="footer-brand-desc">
-              Premium technology solutions for businesses that demand excellence. Web, mobile, AI, and automation — all under one roof.
+              A technology studio in Pune building websites, apps and automation for growing businesses. Working with clients since 2022.
             </p>
             <div className="footer-social">
               {socialLinks.map(link => (
@@ -119,16 +118,16 @@ export default function Footer() {
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
               </svg>
-              <a href="mailto:vishal@vixlabs.in" style={{ color: '#475569', textDecoration: 'none', fontSize: '0.875rem' }}>
-                vishal@vixlabs.in
+              <a href="mailto:vishalq88@gmail.com" style={{ color: '#475569', textDecoration: 'none', fontSize: '0.875rem' }}>
+                vishalq88@gmail.com
               </a>
             </div>
             <div className="footer-contact-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.56 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
               </svg>
-              <a href="tel:+919876543210" style={{ color: '#475569', textDecoration: 'none', fontSize: '0.875rem' }}>
-                +91 98765 43210
+              <a href="tel:+917987693324" style={{ color: '#475569', textDecoration: 'none', fontSize: '0.875rem' }}>
+                +91 79876 93324
               </a>
             </div>
             <div className="footer-contact-item">
@@ -138,27 +137,14 @@ export default function Footer() {
               <span style={{ fontSize: '0.875rem' }}>Pune, Maharashtra, India</span>
             </div>
 
-            {/* Newsletter */}
+            {/* Office hours */}
             <div style={{ marginTop: 20 }}>
-              <div className="footer-col-title" style={{ marginBottom: 10, fontSize: '0.8rem' }}>
-                Stay Updated
+              <div className="footer-col-title" style={{ marginBottom: 8, fontSize: '0.8rem' }}>
+                Office Hours
               </div>
-              <div style={{ display: 'flex', gap: 8 }}>
-                <input
-                  type="email"
-                  placeholder="your@email.com"
-                  id="footer-newsletter-email"
-                  className="form-input"
-                  style={{ fontSize: '0.8rem', padding: '10px 14px' }}
-                />
-                <button
-                  id="footer-newsletter-submit"
-                  className="btn btn-primary"
-                  style={{ padding: '10px 14px', fontSize: '0.8rem', flexShrink: 0 }}
-                  onClick={() => {}}
-                >
-                  →
-                </button>
+              <div style={{ fontSize: '0.825rem', color: '#475569', lineHeight: 1.7 }}>
+                Mon–Fri, 10am–7pm IST<br />
+                Retainer clients can reach us outside these hours.
               </div>
             </div>
           </div>
@@ -170,8 +156,7 @@ export default function Footer() {
         {/* Bottom */}
         <div className="footer-bottom">
           <div className="footer-copyright">
-            © {year} <span>VixLabs</span>. All rights reserved. Built with ❤️ by{' '}
-            <span style={{ color: '#6366f1' }}>Vishal Sharma</span>
+            © {year} <span>VixLabs</span>. All rights reserved. Made in Pune.
           </div>
           <div className="footer-legal">
             <a href="#">Privacy Policy</a>

@@ -2,43 +2,37 @@ const steps = [
   {
     number: '01',
     title: 'Discovery',
-    desc: 'We start by deeply understanding your business goals, target audience, competitive landscape, and technical requirements through structured workshops.',
-    icon: '🔍',
+    desc: 'A couple of calls to understand the business, not just the brief. What are you selling, who to, and what has already been tried.',
     color: '#6366f1',
   },
   {
     number: '02',
-    title: 'Strategy',
-    desc: 'We craft a detailed project roadmap, technology stack selection, architecture planning, and a precise timeline with clear deliverables.',
-    icon: '🗺️',
+    title: 'Scope & estimate',
+    desc: 'You get a written scope, a stack recommendation and a fixed price or a rate with a ceiling. If we think the scope is wrong, we say so here.',
     color: '#8b5cf6',
   },
   {
     number: '03',
     title: 'Design',
-    desc: 'Our designers create wireframes, interactive prototypes, and high-fidelity designs that perfectly balance aesthetics with usability.',
-    icon: '🎨',
+    desc: 'Wireframes first, then full screens in Figma. You review a clickable prototype before a single line of production code is written.',
     color: '#ec4899',
   },
   {
     number: '04',
-    title: 'Development',
-    desc: 'Our engineers build robust, scalable solutions using modern tech stacks with daily progress updates and agile sprint cycles.',
-    icon: '⚙️',
+    title: 'Build',
+    desc: 'Two-week sprints with a working demo at the end of each one. You get a staging link on day one and it stays current throughout.',
     color: '#06b6d4',
   },
   {
     number: '05',
     title: 'Launch',
-    desc: 'After rigorous QA testing, performance optimization, and security audits — your product goes live with a smooth deployment.',
-    icon: '🚀',
+    desc: 'Cross-browser testing, performance pass, analytics and a security review, then deployment. We handle DNS and hosting if you want us to.',
     color: '#10b981',
   },
   {
     number: '06',
-    title: 'Support',
-    desc: 'Post-launch, we provide continuous monitoring, regular updates, feature enhancements, and dedicated technical support.',
-    icon: '🛡️',
+    title: 'Aftercare',
+    desc: 'Thirty days of fixes included, then a retainer if you want one. Either way you own the code and the accounts from the start.',
     color: '#f59e0b',
   },
 ]
@@ -50,10 +44,10 @@ export default function Process() {
         <div className="section-header">
           <div className="section-label"><span>◈</span> How We Work</div>
           <h2 className="section-title">
-            Our <span className="gradient-text">Proven Process</span>
+            Six steps, <span className="gradient-text">no surprises</span>
           </h2>
           <p className="section-description">
-            A battle-tested, six-step framework that ensures every project is delivered on time, on budget, and beyond expectations.
+            Nothing exotic here. It is the sequence we have settled on because it catches the expensive misunderstandings early, while they are still cheap to fix.
           </p>
         </div>
 
@@ -69,7 +63,6 @@ export default function Process() {
               >
                 {step.number}
               </div>
-              <div style={{ fontSize: '1.8rem' }}>{step.icon}</div>
               <div className="process-step-title">{step.title}</div>
               <div className="process-step-desc">{step.desc}</div>
             </div>
