@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { scrollToEl, scrollToTop } from '../lib/smoothScroll'
 
 const navLinks = [
   { href: '#about', label: 'About' },
@@ -22,7 +23,7 @@ export default function Navbar() {
   const handleNavClick = (href) => {
     setMenuOpen(false)
     const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    if (el) scrollToEl(el)
   }
 
   return (
@@ -31,7 +32,7 @@ export default function Navbar() {
         <div className="container">
           <div className="navbar-inner">
             {/* Logo */}
-            <a href="#" className="navbar-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+            <a href="#" className="navbar-logo" onClick={() => scrollToTop()}>
               <div className="navbar-logo-icon">VL</div>
               <span className="navbar-logo-text"><span>Vix</span>Labs</span>
             </a>

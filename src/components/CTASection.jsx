@@ -1,8 +1,9 @@
 import Icon from './Icon'
+import { scrollToEl } from '../lib/smoothScroll'
 
 export default function CTASection() {
   const handleContact = () => {
-    document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' })
+    scrollToEl('#contact')
   }
 
   return (

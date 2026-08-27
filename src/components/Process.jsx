@@ -1,47 +1,50 @@
+import { useReveal } from '../lib/motion'
 const steps = [
   {
     number: '01',
     title: 'Discovery',
     desc: 'A couple of calls to understand the business, not just the brief. What are you selling, who to, and what has already been tried.',
-    color: '#6366f1',
+    color: '#4f46e5',
   },
   {
     number: '02',
     title: 'Scope & estimate',
     desc: 'You get a written scope, a stack recommendation and a fixed price or a rate with a ceiling. If we think the scope is wrong, we say so here.',
-    color: '#8b5cf6',
+    color: '#7c3aed',
   },
   {
     number: '03',
     title: 'Design',
     desc: 'Wireframes first, then full screens in Figma. You review a clickable prototype before a single line of production code is written.',
-    color: '#ec4899',
+    color: '#be185d',
   },
   {
     number: '04',
     title: 'Build',
     desc: 'Two-week sprints with a working demo at the end of each one. You get a staging link on day one and it stays current throughout.',
-    color: '#06b6d4',
+    color: '#0e7490',
   },
   {
     number: '05',
     title: 'Launch',
     desc: 'Cross-browser testing, performance pass, analytics and a security review, then deployment. We handle DNS and hosting if you want us to.',
-    color: '#10b981',
+    color: '#047857',
   },
   {
     number: '06',
     title: 'Aftercare',
     desc: 'Thirty days of fixes included, then a retainer if you want one. Either way you own the code and the accounts from the start.',
-    color: '#f59e0b',
+    color: '#b45309',
   },
 ]
 
 export default function Process() {
+  const reveal = useReveal()
+
   return (
-    <section className="section process" id="process">
+    <section className="section process reveal-group" id="process" ref={reveal}>
       <div className="container">
-        <div className="section-header">
+        <div className="section-header reveal-head">
           <div className="section-label"><span>◈</span> How We Work</div>
           <h2 className="section-title">
             Six steps, <span className="gradient-text">no surprises</span>
@@ -53,7 +56,7 @@ export default function Process() {
 
         <div className="process-steps">
           {steps.map((step, i) => (
-            <div key={i} className="glass-card process-step" id={`process-step-${i}`}>
+            <div key={i} className="glass-card process-step reveal-item" id={`process-step-${i}`} style={{ '--i': i }}>
               <div
                 className="process-number"
                 style={{

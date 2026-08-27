@@ -9,12 +9,12 @@
 }
 
 :root {
-  --bg-primary: #020510;
-  --bg-secondary: #070d1f;
-  --bg-card: rgba(255, 255, 255, 0.03);
-  --bg-card-hover: rgba(255, 255, 255, 0.06);
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
   --border-glow: rgba(99, 102, 241, 0.3);
-  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-subtle: rgba(15,23,42,0.10);
 
   --accent-primary: #6366f1;
   --accent-secondary: #8b5cf6;
@@ -22,14 +22,14 @@
   --accent-pink: #ec4899;
   --accent-green: #10b981;
 
-  --gradient-primary: linear-gradient(135deg, #6366f1, #8b5cf6);
-  --gradient-hero: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+  --gradient-primary: linear-gradient(135deg, #4f46e5, #7c3aed);
+  --gradient-hero: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #0891b2 100%);
   --gradient-card: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.05));
-  --gradient-text: linear-gradient(135deg, #6366f1, #a78bfa, #06b6d4);
+  --gradient-text: linear-gradient(135deg, #4f46e5, #7c3aed, #0891b2);
 
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #475569;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: 'Space Grotesk', sans-serif;
@@ -40,17 +40,20 @@
   --radius-xl: 28px;
   --radius-2xl: 40px;
 
-  --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.2);
-  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
-  --shadow-btn: 0 4px 20px rgba(99, 102, 241, 0.4);
+  --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.14);
+  --shadow-card: 0 8px 30px rgba(15,23,42,0.08);
+  --shadow-btn: 0 4px 18px rgba(99, 102, 241, 0.28);
 
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 html {
-  scroll-behavior: smooth;
   font-size: 16px;
+  /* No scroll-behavior here. Lenis drives the scroll position directly and
+     a native smooth-scroller animating toward the same value fights it,
+     which locks the wheel. Anchor jumps go through scrollToEl() instead,
+     which falls back to native smooth scrolling when Lenis is not running. */
 }
 
 body {
@@ -59,7 +62,9 @@ body {
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  /* clip, not hidden: `hidden` turns body into a scroll container
+     and Lenis then drives a different scroller than the browser. */
+  overflow-x: clip;
   line-height: 1.6;
 }
 
@@ -155,7 +160,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(15,23,42,0.04);
   border-color: var(--accent-primary);
   transform: translateY(-2px);
   color: var(--text-primary);
@@ -257,7 +262,7 @@ h1, h2, h3, h4, h5, h6 {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 1000;
-  opacity: 0.4;
+  opacity: 0.14;
 }
 
 /* ===========================
@@ -327,7 +332,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .shimmer-text {
-  background: linear-gradient(90deg, #6366f1, #a78bfa, #06b6d4, #6366f1);
+  background: linear-gradient(90deg, #6366f1, #7c3aed, #06b6d4, #6366f1);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -353,7 +358,7 @@ h1, h2, h3, h4, h5, h6 {
 .form-input,
 .form-textarea,
 .form-select {
-  background: rgba(255,255,255,0.04);
+  background: rgba(15,23,42,0.03);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 14px 18px;

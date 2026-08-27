@@ -1,0 +1,624 @@
+/* ===========================================================
+   Motion layer
+   Reveal-on-scroll, pointer tilt and scroll parallax.
+   Every rule here is disabled wholesale by the reduced-motion
+   block at the bottom of this file.
+   =========================================================== */
+
+/* --- Reveal on scroll -------------------------------------- */
+/* A group starts hidden and its children stagger in once the
+   group scrolls into view. Only opacity and transform animate,
+   so layout never shifts and nothing reflows mid-scroll.       */
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 0.7, 0.25, 1),
+    transform 0.7s cubic-bezier(0.22, 0.7, 0.25, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+/* Children of a revealed group, staggered by --i set in JSX. */
+.reveal-group .reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 0.7, 0.25, 1),
+    transform 0.65s cubic-bezier(0.22, 0.7, 0.25, 1);
+  transition-delay: calc(var(--i, 0) * 65ms);
+}
+
+.reveal-group.in-view .reveal-item {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stop the stagger running away on long grids - after the first
+   two rows everything lands within a beat of each other.        */
+.reveal-group .reveal-item:nth-child(n + 7) {
+  transition-delay: calc(6 * 65ms);
+}
+
+/* Section headers lead their section in. */
+.reveal-head {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 0.7, 0.25, 1),
+    transform 0.6s cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+
+.reveal-group.in-view .reveal-head {
+  opacity: 1;
+  transform: none;
+}
+
+/* Once revealed, drop will-change so the compositor can let go. */
+.reveal.in-view,
+.reveal-group.in-view .reveal-item {
+  will-change: auto;
+}
+
+/* --- Hero entrance ----------------------------------------- */
+/* The hero is above the fold, so it plays on load rather than
+   waiting for a scroll that may never happen.                  */
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-in > * {
+  opacity: 0;
+  animation: hero-rise 0.85s cubic-bezier(0.22, 0.7, 0.25, 1) forwards;
+}
+
+.hero-in > *:nth-child(1) { animation-delay: 0.05s; }
+.hero-in > *:nth-child(2) { animation-delay: 0.15s; }
+.hero-in > *:nth-child(3) { animation-delay: 0.25s; }
+.hero-in > *:nth-child(4) { animation-delay: 0.35s; }
+.hero-in > *:nth-child(5) { animation-delay: 0.45s; }
+
+.hero-visual-in {
+  opacity: 0;
+  animation: hero-rise 1s cubic-bezier(0.22, 0.7, 0.25, 1) 0.3s forwards;
+}
+
+/* --- Parallax ---------------------------------------------- */
+/* useParallax writes --parallax; these elements consume it.
+   Orbs move at different rates so the hero gains depth.        */
+
+.hero-orb-1,
+.hero-orb-2 {
+  transform: translate3d(0, var(--parallax, 0px), 0);
+  will-change: transform;
+}
+
+/* Orb 3 is already centred with a transform - keep it. */
+.hero-orb-3 {
+  transform: translate(-50%, -50%) translate3d(0, var(--parallax, 0px), 0);
+  will-change: transform;
+}
+
+.hero-grid {
+  transform: translate3d(0, var(--parallax, 0px), 0);
+}
+
+/* --- Card tilt --------------------------------------------- */
+/* useCardTilt writes --tilt-x / --tilt-y on the hovered card.
+   The existing :hover lift is folded into the same transform so
+   the two cannot fight over the property.                      */
+
+.tilt-grid {
+  perspective: 1100px;
+}
+
+.tilt-grid > .portfolio-card,
+.tilt-grid > .service-card,
+.tilt-grid > .why-card {
+  transform:
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translate3d(0, 0, 0);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 0.7, 0.25, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.tilt-grid > .portfolio-card:hover,
+.tilt-grid > .service-card:hover,
+.tilt-grid > .why-card:hover {
+  transform:
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translate3d(0, -6px, 0);
+}
+
+/* Moving highlight that follows the cursor across the card. */
+.tilt-grid > .portfolio-card::after,
+.tilt-grid > .service-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    340px circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    rgba(99, 102, 241, 0.10),
+    transparent 62%
+  );
+}
+
+.tilt-grid > .portfolio-card:hover::after,
+.tilt-grid > .service-card:hover::after {
+  opacity: 1;
+}
+
+/* The service card already owns ::before for its top accent bar,
+   and needs a stacking context for ::after to sit above the fill. */
+.tilt-grid > .service-card,
+.tilt-grid > .portfolio-card {
+  position: relative;
+}
+
+/* --- Buttons and small interactions ------------------------- */
+
+.btn {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 0.7, 0.25, 1),
+    box-shadow 0.28s ease,
+    background 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+  transition-duration: 0.08s;
+}
+
+/* Nav links grow an underline from the centre. */
+.navbar-nav li a {
+  position: relative;
+}
+
+.navbar-nav li a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gradient-primary);
+  transform: translateX(-50%);
+  transition: width 0.3s cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+
+.navbar-nav li a:hover::after {
+  width: 100%;
+}
+
+/* --- Respect the visitor's setting -------------------------- */
+/* Content must still be visible, so reveals resolve to their
+   final state rather than simply having their animation removed. */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-head,
+  .reveal-group .reveal-item,
+  .hero-in > *,
+  .hero-visual-in {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hero-orb-1,
+  .hero-orb-2,
+  .hero-grid {
+    transform: none !important;
+  }
+
+  .hero-orb-3 {
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .tilt-grid > .portfolio-card,
+  .tilt-grid > .service-card,
+  .tilt-grid > .why-card,
+  .tilt-grid > .portfolio-card:hover,
+  .tilt-grid > .service-card:hover,
+  .tilt-grid > .why-card:hover {
+    transform: none !important;
+  }
+
+  .btn:hover,
+  .btn:active {
+    transform: none !important;
+  }
+}
+
+/* ===========================================================
+   Preloader: counter + curtain wipe
+   =========================================================== */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.preloader-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  transition: opacity 0.35s ease, transform 0.45s ease;
+}
+
+.preloader-leaving .preloader-inner {
+  opacity: 0;
+  transform: translateY(-14px);
+}
+
+.preloader-logo {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.preloader-vix {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.preloader-labs {
+  color: var(--text-primary);
+}
+
+.preloader-bar {
+  width: min(260px, 60vw);
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.preloader-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--gradient-primary);
+  transition: width 0.12s linear;
+}
+
+.preloader-count {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.preloader-pct {
+  margin-left: 2px;
+  opacity: 0.6;
+}
+
+/* Curtain panels wipe apart vertically. */
+.preloader-curtain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  /* Tinted, not plain white: white panels sliding off a white page is an
+     invisible transition. */
+  background: linear-gradient(180deg, #f6f7fb 0%, #eef1fb 100%);
+  z-index: 1;
+  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Hairline where the two panels meet, so the split reads clearly. */
+.preloader-curtain-top::after,
+.preloader-curtain-bottom::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.5), transparent);
+}
+
+.preloader-curtain-top::after { bottom: 0; }
+.preloader-curtain-bottom::before { top: 0; }
+
+.preloader-curtain-top { top: 0; }
+.preloader-curtain-bottom { bottom: 0; }
+
+.preloader-leaving { background: transparent; }
+.preloader-leaving .preloader-curtain-top { transform: translateY(-100%); }
+.preloader-leaving .preloader-curtain-bottom { transform: translateY(100%); }
+
+/* ===========================================================
+   Custom cursor
+   =========================================================== */
+
+body.has-custom-cursor,
+body.has-custom-cursor a,
+body.has-custom-cursor button,
+body.has-custom-cursor .portfolio-card,
+body.has-custom-cursor .service-card {
+  cursor: none;
+}
+
+.cursor-dot,
+.cursor-blob {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10001;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cursor-dot.is-visible,
+.cursor-blob.is-visible { opacity: 1; }
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+}
+
+.cursor-blob {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(99, 102, 241, 0.55);
+  background: rgba(99, 102, 241, 0.06);
+  backdrop-filter: blur(1px);
+  transition:
+    opacity 0.25s ease,
+    width 0.3s cubic-bezier(0.22, 0.7, 0.25, 1),
+    height 0.3s cubic-bezier(0.22, 0.7, 0.25, 1),
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.cursor-blob.is-active {
+  width: 64px;
+  height: 64px;
+  background: rgba(99, 102, 241, 0.12);
+  border-color: rgba(99, 102, 241, 0.35);
+}
+
+.cursor-blob.is-down {
+  width: 26px;
+  height: 26px;
+  background: rgba(99, 102, 241, 0.22);
+}
+
+/* ===========================================================
+   Magnetic buttons
+   =========================================================== */
+
+.magnetic {
+  /* inline boxes ignore transforms - this has to be inline-flex or the
+     magnetic offset silently does nothing. */
+  display: inline-flex;
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition: transform 0.35s cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+
+/* The magnetic wrapper owns the transform, so the button inside must not
+   also translate on hover or the two fight. */
+.magnetic .btn:hover { transform: none; }
+
+/* ===========================================================
+   Letter-by-letter headline reveal
+   =========================================================== */
+
+.split-line {
+  display: block;
+  overflow: hidden;      /* the mask letters rise out of */
+  /* Roomier than the heading's 1.1 so descenders are inside the line box
+     and the overflow:hidden mask does not slice them off. */
+  line-height: 1.18;
+  padding-bottom: 0.06em;
+}
+
+.split-char {
+  display: inline-block;
+  transform: translateY(105%);
+  opacity: 0;
+  animation: char-rise 0.8s cubic-bezier(0.22, 0.7, 0.25, 1) forwards;
+  animation-delay: calc(var(--c, 0) * 28ms + 0.35s);
+}
+
+.split-space { display: inline-block; width: 0.32em; }
+
+/* Whole-word variant. background-clip:text breaks across transformed
+   children, so gradient and shimmer words rise as a single box. */
+.split-word {
+  display: inline-block;
+  transform: translateY(105%);
+  opacity: 0;
+  animation: char-rise 0.8s cubic-bezier(0.22, 0.7, 0.25, 1) forwards;
+  animation-delay: calc(var(--c, 0) * 28ms + 0.35s);
+}
+
+@keyframes char-rise {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ===========================================================
+   Velocity marquee
+   =========================================================== */
+
+.marquee {
+  overflow: hidden;
+  padding: 22px 0;
+  /* Fade both ends so items enter and leave instead of being cut. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(99, 102, 241, 0.03);
+  user-select: none;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+  padding-right: 26px;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.4vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.marquee-sep {
+  color: var(--accent-primary);
+  font-size: 0.7em;
+  opacity: 0.65;
+}
+
+/* ===========================================================
+   Animated border glow on cards
+   =========================================================== */
+
+.tilt-grid > .portfolio-card::before,
+.tilt-grid > .why-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--glow-angle, 0deg),
+    transparent 0deg,
+    rgba(99, 102, 241, 0.55) 60deg,
+    rgba(139, 92, 246, 0.35) 120deg,
+    transparent 200deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.tilt-grid > .portfolio-card:hover::before,
+.tilt-grid > .why-card:hover::before {
+  opacity: 1;
+  animation: border-spin 3.2s linear infinite;
+}
+
+@property --glow-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-spin {
+  to { --glow-angle: 360deg; }
+}
+
+/* ===========================================================
+   Click ripple
+   =========================================================== */
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  animation: ripple-out 0.62s cubic-bezier(0.22, 0.7, 0.25, 1) forwards;
+}
+
+.btn-secondary .ripple,
+.filter-btn .ripple {
+  background: rgba(99, 102, 241, 0.22);
+}
+
+@keyframes ripple-out {
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* ===========================================================
+   Reduced motion additions
+   =========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .split-char {
+    transform: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .magnetic { transform: none !important; }
+
+  .marquee-track { transform: none !important; }
+
+  .cursor-dot,
+  .cursor-blob { display: none !important; }
+
+  .tilt-grid > .portfolio-card:hover::before,
+  .tilt-grid > .why-card:hover::before { animation: none !important; }
+
+  .ripple { display: none !important; }
+
+  .preloader-curtain { transition: none !important; }
+}

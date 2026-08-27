@@ -1,3 +1,5 @@
+import { scrollToEl } from '../lib/smoothScroll'
+
 export default function About() {
   const values = [
     'Direct communication',
@@ -9,10 +11,10 @@ export default function About() {
   ]
 
   const milestones = [
-    { year: '2022', text: 'Started as two freelancers' },
-    { year: '2023', text: 'Took on our first automation work' },
-    { year: '2024', text: 'Crossed 50 delivered projects' },
-    { year: '2025', text: 'Team of eight, still no middlemen' },
+    { year: '2024', text: 'VixLabs founded' },
+    { year: '2024', text: 'First web and mobile builds delivered' },
+    { year: '2025', text: 'Moved into AI agents, RAG and voice' },
+    { year: '2026', text: 'AI and automation, most of what we build' },
   ]
 
   return (
@@ -24,20 +26,20 @@ export default function About() {
             <div className="about-img-container">
               <div className="about-img-bg">
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
-                  <div className="about-avatar">VS</div>
+                  <div className="about-avatar">VL</div>
                   <div style={{ textAlign: 'center' }}>
-                    <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: '1.1rem', color: '#f8fafc' }}>VixLabs Agency</div>
-                    <div style={{ fontSize: '0.85rem', color: '#64748b', marginTop: 4 }}>Pune, India</div>
+                    <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: '1.1rem', color: '#0f172a' }}>VixLabs Agency</div>
+                    <div style={{ fontSize: '0.85rem', color: '#64748b', marginTop: 4 }}>AI & Software Development</div>
                   </div>
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center', padding: '0 20px' }}>
-                    {['Web Dev', 'AI Builder', 'UI/UX', 'Automation'].map(skill => (
+                    {['AI Agents', 'Web Apps', 'Mobile', 'Automation'].map(skill => (
                       <span key={skill} style={{
                         padding: '4px 12px',
                         borderRadius: '100px',
                         fontSize: '0.72rem',
                         fontWeight: 500,
                         background: 'rgba(99,102,241,0.12)',
-                        color: '#a78bfa',
+                        color: '#7c3aed',
                         border: '1px solid rgba(99,102,241,0.2)'
                       }}>{skill}</span>
                     ))}
@@ -54,8 +56,8 @@ export default function About() {
                           boxShadow: '0 0 8px rgba(99,102,241,0.5)'
                         }}></div>
                         <div>
-                          <span style={{ fontSize: '0.75rem', color: '#6366f1', fontWeight: 600 }}>{m.year} — </span>
-                          <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>{m.text}</span>
+                          <span style={{ fontSize: '0.75rem', color: '#4f46e5', fontWeight: 600 }}>{m.year} — </span>
+                          <span style={{ fontSize: '0.8rem', color: '#475569' }}>{m.text}</span>
                         </div>
                       </div>
                     ))}
@@ -65,8 +67,8 @@ export default function About() {
             </div>
 
             <div className="about-exp-badge">
-              <div className="about-exp-number">3+</div>
-              <div className="about-exp-text">Years<br/>in business</div>
+              <div className="about-exp-number">2024</div>
+              <div className="about-exp-text">Building<br/>since</div>
             </div>
           </div>
 
@@ -83,11 +85,11 @@ export default function About() {
             </div>
 
             <p className="about-description">
-              VixLabs started in 2022 with two people and a shared frustration: too much agency work was slow, over-promised and thin once you looked under the hood. We are eight now, and that is still the thing we try hardest not to become.
+              VixLabs started in 2024 with a shared frustration: too much agency work was slow, over-promised and thin once you looked under the hood. That is still the thing we try hardest not to become.
             </p>
 
             <p className="about-description">
-              We work with founders and small teams who need a product built well and explained clearly. You talk to the people writing the code, you see progress every week, and nothing gets shipped that we would not be happy to maintain ourselves.
+              We work with startups, businesses and founders who need a reliable technology partner rather than a vendor. We start by understanding the problem, then pick the technology, whether that turns out to be an AI agent, a web app, a mobile build or an automation workflow. You talk to the people writing the code, you see progress every week, and nothing ships that we would not be happy to maintain ourselves.
             </p>
 
             <div className="about-values">
@@ -102,14 +104,14 @@ export default function About() {
             <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
               <button
                 className="btn btn-primary"
-                onClick={() => document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => scrollToEl('#contact')}
                 id="about-cta-primary"
               >
                 Work with us
               </button>
               <button
                 className="btn btn-secondary"
-                onClick={() => document.querySelector('#portfolio').scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => scrollToEl('#portfolio')}
                 id="about-cta-secondary"
               >
                 See our work

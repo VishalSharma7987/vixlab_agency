@@ -66,7 +66,7 @@ export default function Contact() {
       label: 'Email',
       value: 'info.vixlab@gmail.com',
       href: 'mailto:info.vixlab@gmail.com',
-      color: '#6366f1',
+      color: '#4f46e5',
       bg: 'rgba(99,102,241,0.12)',
     },
     {
@@ -74,7 +74,7 @@ export default function Contact() {
       label: 'Phone',
       value: '+91 79876 93324',
       href: 'tel:+917987693324',
-      color: '#10b981',
+      color: '#047857',
       bg: 'rgba(16,185,129,0.12)',
     },
     {
@@ -82,15 +82,15 @@ export default function Contact() {
       label: 'WhatsApp',
       value: 'Usually the fastest way',
       href: 'https://wa.me/917987693324',
-      color: '#25d366',
+      color: '#128c7e',
       bg: 'rgba(37,211,102,0.1)',
     },
     {
-      icon: 'pin',
-      label: 'Office',
-      value: 'Pune, Maharashtra, India',
+      icon: 'clock',
+      label: 'Response time',
+      value: 'Within one working day',
       href: '#',
-      color: '#f59e0b',
+      color: '#b45309',
       bg: 'rgba(245,158,11,0.1)',
     },
   ]
@@ -173,7 +173,7 @@ export default function Contact() {
               <>
                 <div>
                   <h3>Project enquiry</h3>
-                  <p style={{ fontSize: '0.875rem', color: '#475569', marginTop: 4 }}>
+                  <p style={{ fontSize: '0.875rem', color: '#64748b', marginTop: 4 }}>
                     Takes two minutes · No obligation
                   </p>
                 </div>
@@ -246,17 +246,15 @@ export default function Contact() {
                         value={formData.service}
                         onChange={handleChange}
                         required
-                        style={{ background: 'rgba(255,255,255,0.04)', cursor: 'pointer' }}
+                        style={{ background: 'rgba(15,23,42,0.03)', cursor: 'pointer' }}
                       >
-                        <option value="" style={{ background: '#070d1f' }}>Pick the closest one</option>
-                        <option value="Website Development" style={{ background: '#070d1f' }}>Website Development</option>
-                        <option value="Mobile App" style={{ background: '#070d1f' }}>Mobile App</option>
-                        <option value="UI/UX Design" style={{ background: '#070d1f' }}>UI/UX Design</option>
-                        <option value="AI Agents & Automation" style={{ background: '#070d1f' }}>AI Agents & Automation</option>
-                        <option value="n8n Workflow Automation" style={{ background: '#070d1f' }}>n8n Workflow Automation</option>
-                        <option value="Social Media Management" style={{ background: '#070d1f' }}>Social Media Management</option>
-                        <option value="IT Support & Hosting" style={{ background: '#070d1f' }}>IT Support & Hosting</option>
-                        <option value="Other" style={{ background: '#070d1f' }}>Other</option>
+                        <option value="" style={{ background: '#f8fafc' }}>Pick the closest one</option>
+                        <option value="AI Development" style={{ background: '#f8fafc' }}>AI Development</option>
+                        <option value="Web Development" style={{ background: '#f8fafc' }}>Web Development</option>
+                        <option value="Mobile App Development" style={{ background: '#f8fafc' }}>Mobile App Development</option>
+                        <option value="Automation & Integrations" style={{ background: '#f8fafc' }}>Automation & Integrations</option>
+                        <option value="UI/UX & Product Design" style={{ background: '#f8fafc' }}>UI/UX & Product Design</option>
+                        <option value="Other" style={{ background: '#f8fafc' }}>Other</option>
                       </select>
                     </div>
                     <div className="form-group">
@@ -267,14 +265,14 @@ export default function Contact() {
                         name="budget"
                         value={formData.budget}
                         onChange={handleChange}
-                        style={{ background: 'rgba(255,255,255,0.04)', cursor: 'pointer' }}
+                        style={{ background: 'rgba(15,23,42,0.03)', cursor: 'pointer' }}
                       >
-                        <option value="" style={{ background: '#070d1f' }}>Not sure yet is fine</option>
-                        <option value="Under ₹50,000" style={{ background: '#070d1f' }}>Under ₹50,000</option>
-                        <option value="₹50K – ₹1 Lakh" style={{ background: '#070d1f' }}>₹50k – ₹1 Lakh</option>
-                        <option value="₹1L – ₹2.5 Lakh" style={{ background: '#070d1f' }}>₹1L – ₹2.5 Lakh</option>
-                        <option value="₹2.5L – ₹5 Lakh" style={{ background: '#070d1f' }}>₹2.5L – ₹5 Lakh</option>
-                        <option value="₹5L+" style={{ background: '#070d1f' }}>₹5L+</option>
+                        <option value="" style={{ background: '#f8fafc' }}>Not sure yet is fine</option>
+                        <option value="Under ₹50,000" style={{ background: '#f8fafc' }}>Under ₹50,000</option>
+                        <option value="₹50K – ₹1 Lakh" style={{ background: '#f8fafc' }}>₹50k – ₹1 Lakh</option>
+                        <option value="₹1L – ₹2.5 Lakh" style={{ background: '#f8fafc' }}>₹1L – ₹2.5 Lakh</option>
+                        <option value="₹2.5L – ₹5 Lakh" style={{ background: '#f8fafc' }}>₹2.5L – ₹5 Lakh</option>
+                        <option value="₹5L+" style={{ background: '#f8fafc' }}>₹5L+</option>
                       </select>
                     </div>
                   </div>

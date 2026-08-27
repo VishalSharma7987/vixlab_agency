@@ -10,51 +10,74 @@ import Testimonials from './components/Testimonials'
 import CTASection from './components/CTASection'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import Preloader from './components/Preloader'
+import Cursor from './components/Cursor'
+import Marquee from './components/Marquee'
+import { initSmoothScroll, destroySmoothScroll, getLenis } from './lib/smoothScroll'
+import 'lenis/dist/lenis.css'
 import './index.css'
 import './App.css'
+import './motion.css'
+
+const MARQUEE = [
+  'AI Agents', 'React', 'Next.js', 'Automation', 'RAG',
+  'React Native', 'n8n', 'Shopify', 'Figma', 'Node.js',
+]
 
 function App() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1200)
-    return () => clearTimeout(timer)
+    initSmoothScroll()
+    return destroySmoothScroll
   }, [])
 
-  if (loading) {
-    return (
-      <div className="loader-screen">
-        <div className="loader-content">
-          <div className="loader-logo">
-            <span className="loader-v">V</span>
-            <span className="loader-ix">ix</span>
-            <span className="loader-labs">Labs</span>
-          </div>
-          <div className="loader-bar">
-            <div className="loader-bar-fill"></div>
-          </div>
-        </div>
-      </div>
-    )
-  }
+  // Failsafe. The preloader locks scrolling while it runs, so if it ever
+  // fails to call onDone the page would be frozen behind it. Never fires
+  // in the normal path - the loader finishes in ~2s.
+  useEffect(() => {
+    const t = setTimeout(() => setLoading(false), 4000)
+    return () => clearTimeout(t)
+  }, [])
+
+  // Hold the page still behind the preloader, then hand scrolling back.
+  useEffect(() => {
+    const lenis = getLenis()
+    if (loading) {
+      document.body.style.overflow = 'hidden'
+      lenis?.stop()
+    } else {
+      document.body.style.overflow = ''
+      lenis?.start()
+    }
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [loading])
 
   return (
-    <div className="app">
-      <div className="noise-overlay"></div>
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Services />
-        <WhyChoose />
-        <Portfolio />
-        <Process />
-        <Testimonials />
-        <CTASection />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <>
+      {loading && <Preloader onDone={() => setLoading(false)} />}
+      <Cursor />
+
+      <div className="app" aria-hidden={loading ? 'true' : undefined}>
+        <div className="noise-overlay"></div>
+        <Navbar />
+        <main>
+          <Hero />
+          <About />
+          <Services />
+          <Marquee items={MARQUEE} />
+          <WhyChoose />
+          <Portfolio />
+          <Process />
+          <Testimonials />
+          <CTASection />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </>
   )
 }
 
