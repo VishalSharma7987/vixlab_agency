@@ -958,8 +958,35 @@
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
   scroll-snap-type: x proximity;
   padding: 2px;
+
+  /* The scrollbar is hidden, so fade whichever edge still has tabs beyond
+     it. useEdgeFade sets these two values; both are 0 when everything
+     fits, which makes the mask a no-op. */
+  --fade-l: 0px;
+  --fade-r: 0px;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 var(--fade-l),
+    #000 calc(100% - var(--fade-r)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 var(--fade-l),
+    #000 calc(100% - var(--fade-r)),
+    transparent 100%
+  );
+}
+
+/* Once it can scroll, start from the left instead of centring - a centred
+   overflowing row hides tabs on BOTH sides, which is worse. */
+.portfolio-filter.is-scrollable {
+  justify-content: flex-start;
 }
 
 .portfolio-filter::-webkit-scrollbar {
@@ -1024,6 +1051,11 @@
   }
   .portfolio-filter {
     justify-content: flex-start;
+    gap: 6px;
+  }
+  .filter-btn {
+    padding: 8px 14px;
+    font-size: 0.8125rem;
   }
 }
 

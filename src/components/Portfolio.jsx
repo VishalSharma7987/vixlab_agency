@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import Icon from './Icon'
-import { useReveal, useCardTilt } from '../lib/motion'
+import { useReveal, useCardTilt, useEdgeFade, scrollItemIntoView } from '../lib/motion'
 import ProjectCover from './ProjectCover'
 
 const filters = [
@@ -355,6 +355,7 @@ export default function Portfolio() {
   const [active, setActive] = useState('all')
   const reveal = useReveal()
   const tilt = useCardTilt('.portfolio-card')
+  const filterBar = useEdgeFade()
 
   const counts = useMemo(() => {
     const map = { all: projects.length }
@@ -395,6 +396,7 @@ export default function Portfolio() {
             className="portfolio-filter"
             role="tablist"
             aria-label="Filter projects by tech stack"
+            ref={filterBar}
           >
             {filters.map(f => (
               <button
@@ -402,7 +404,10 @@ export default function Portfolio() {
                 role="tab"
                 aria-selected={active === f.value}
                 className={`filter-btn ${active === f.value ? 'active' : ''}`}
-                onClick={() => setActive(f.value)}
+                onClick={(e) => {
+                setActive(f.value)
+                scrollItemIntoView(filterBar.current, e.currentTarget)
+              }}
                 id={`filter-${f.value}`}
               >
                 {f.label}

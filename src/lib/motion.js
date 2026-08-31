@@ -286,3 +286,62 @@ export function useCountUp(value, duration = 1400) {
 
   return ref
 }
+
+/**
+ * Marks a horizontal scroller with how far it can still scroll, so the
+ * stylesheet can fade whichever edge has content beyond it.
+ *
+ * Without this a scroller with a hidden scrollbar gives no clue that more
+ * content exists - on a narrow screen the portfolio filters simply looked
+ * like they ended at the right edge.
+ */
+export function useEdgeFade(deps = []) {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+
+    const FADE = 30
+
+    const update = () => {
+      const max = el.scrollWidth - el.clientWidth
+      // 1px of slack: sub-pixel layout means scrollLeft rarely hits max exactly.
+      const left = el.scrollLeft > 1
+      const right = el.scrollLeft < max - 1
+      el.style.setProperty('--fade-l', left ? `${FADE}px` : '0px')
+      el.style.setProperty('--fade-r', right ? `${FADE}px` : '0px')
+      el.classList.toggle('is-scrollable', max > 1)
+    }
+
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+
+    const ro = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(update)
+      : null
+    ro?.observe(el)
+    window.addEventListener('resize', update, { passive: true })
+
+    return () => {
+      el.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      ro?.disconnect()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps)
+
+  return ref
+}
+
+/** Keeps the active item of a horizontal scroller in view. */
+export function scrollItemIntoView(scroller, item) {
+  if (!scroller || !item) return
+  const s = scroller.getBoundingClientRect()
+  const i = item.getBoundingClientRect()
+  if (i.left >= s.left && i.right <= s.right) return
+  scroller.scrollTo({
+    left: scroller.scrollLeft + (i.left - s.left) - (s.width - i.width) / 2,
+    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+  })
+}
