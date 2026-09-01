@@ -1,5 +1,6 @@
 import Icon from './Icon'
 import { useReveal, useCardTilt } from '../lib/motion'
+import SplitHeading from './SplitText'
 
 const services = [
   {
@@ -59,7 +60,12 @@ export default function Services() {
         <div className="section-header reveal-head">
           <div className="section-label"><span>◈</span> What We Do</div>
           <h2 className="section-title">
-            Services we <span className="gradient-text">actually deliver</span>
+            <SplitHeading
+              parts={[
+                'Services we ',
+                { word: 'actually deliver', className: 'gradient-text' },
+              ]}
+            />
           </h2>
           <p className="section-description">
             Five things, done properly. We start with the problem rather than the tech, and if a project needs something outside this list we will tell you and point you to someone better.

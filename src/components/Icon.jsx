@@ -1,3 +1,5 @@
+import { Children, cloneElement, isValidElement } from 'react'
+
 // Small stroke-icon set. Feather-style 24x24 grid so everything lines up.
 const paths = {
   monitor: <><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></>,
@@ -22,11 +24,19 @@ const paths = {
   check: <><path d="m4 12 5 5L20 6" /></>,
   checkCircle: <><circle cx="12" cy="12" r="9" /><path d="m8.5 12 2.5 2.5 4.5-5" /></>,
   arrowDown: <><path d="M12 4v15" /><path d="m5.5 13 6.5 6.5 6.5-6.5" /></>,
+  linkedin: <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z" /><rect x="2" y="9" width="4" height="12" rx="1" /><circle cx="4" cy="4" r="2" /></>,
 }
 
 export default function Icon({ name, size = 22, strokeWidth = 1.6, color = 'currentColor', style }) {
   const path = paths[name]
   if (!path) return null
+
+  // pathLength="1" rescales each shape's own length to 1, so a single
+  // stroke-dasharray value in CSS draws a circle, a rect and a path at the
+  // same rate. Harmless when nothing is animating them.
+  const shapes = Children.map(path.props.children, child =>
+    isValidElement(child) ? cloneElement(child, { pathLength: 1 }) : child
+  )
 
   return (
     <svg
@@ -41,7 +51,7 @@ export default function Icon({ name, size = 22, strokeWidth = 1.6, color = 'curr
       style={style}
       aria-hidden="true"
     >
-      {path}
+      {shapes}
     </svg>
   )
 }

@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 import Icon from './Icon'
 import { useReveal, useCardTilt, useEdgeFade, scrollItemIntoView } from '../lib/motion'
+import { scrollToEl } from '../lib/smoothScroll'
+import SplitHeading from './SplitText'
 import ProjectCover from './ProjectCover'
 
 const filters = [
@@ -351,8 +353,13 @@ const projects = [
   },
 ]
 
+// Cards shown before the visitor asks for more, and how many each press adds.
+// Six fills two rows on the widest grid and one row per breakpoint below it.
+const PAGE_SIZE = 6
+
 export default function Portfolio() {
   const [active, setActive] = useState('all')
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const reveal = useReveal()
   const tilt = useCardTilt('.portfolio-card')
   const filterBar = useEdgeFade()
@@ -370,6 +377,25 @@ export default function Portfolio() {
     ? projects
     : projects.filter(p => p.tags.includes(active))
 
+  const shown = filtered.slice(0, visibleCount)
+  const remaining = filtered.length - shown.length
+  const expandable = filtered.length > PAGE_SIZE
+
+  const selectFilter = (value, btn) => {
+    setActive(value)
+    // A new tab starts from the top again, otherwise switching from a long
+    // list to a short one leaves the count reading "12 of 3".
+    setVisibleCount(PAGE_SIZE)
+    scrollItemIntoView(filterBar.current, btn)
+  }
+
+  const collapse = () => {
+    setVisibleCount(PAGE_SIZE)
+    // Without this the page is left hanging in the whitespace where the
+    // cards that just disappeared used to be.
+    scrollToEl('#portfolio')
+  }
+
   // Nothing to show yet - skip the section rather than render a header
   // over a row of zeroed filter tabs and an empty grid.
   if (projects.length === 0) return null
@@ -380,7 +406,9 @@ export default function Portfolio() {
         <div className="section-header reveal-head">
           <div className="section-label"><span>◈</span> Our Work</div>
           <h2 className="section-title">
-            Recent <span className="gradient-text">work</span>
+            <SplitHeading
+              parts={['Recent ', { word: 'work', className: 'gradient-text' }]}
+            />
           </h2>
           <p className="section-description">
             Projects from the last two years, grouped by the stack they were built
@@ -404,10 +432,7 @@ export default function Portfolio() {
                 role="tab"
                 aria-selected={active === f.value}
                 className={`filter-btn ${active === f.value ? 'active' : ''}`}
-                onClick={(e) => {
-                setActive(f.value)
-                scrollItemIntoView(filterBar.current, e.currentTarget)
-              }}
+                onClick={(e) => selectFilter(f.value, e.currentTarget)}
                 id={`filter-${f.value}`}
               >
                 {f.label}
@@ -420,11 +445,14 @@ export default function Portfolio() {
 
       <div className="container">
         <div className="portfolio-grid tilt-grid" ref={tilt}>
-          {filtered.map((project, i) => (
+          {shown.map((project, i) => (
             <div
               key={project.title}
-              className="portfolio-card reveal-item"
-              style={{ '--i': i }}
+              // Cards past the first page arrive after the group has already
+              // revealed, so a transition would never fire - they animate in
+              // on their own keyframes instead.
+              className={`portfolio-card reveal-item${i >= PAGE_SIZE ? ' portfolio-card-enter' : ''}`}
+              style={{ '--i': i % PAGE_SIZE }}
               id={`project-${project.title.toLowerCase().replace(/\s+/g, '-')}`}
             >
               {/* Project Visual - generated cover art */}
@@ -473,6 +501,40 @@ export default function Portfolio() {
             </div>
           ))}
         </div>
+
+        {expandable && (
+          <div className="portfolio-more">
+            <p className="portfolio-more-count" aria-live="polite">
+              Showing {shown.length} of {filtered.length} projects
+            </p>
+            {remaining > 0 ? (
+              <button
+                type="button"
+                id="portfolio-show-more"
+                className="btn btn-secondary portfolio-more-btn"
+                onClick={() => setVisibleCount(c => c + PAGE_SIZE)}
+              >
+                Show {Math.min(remaining, PAGE_SIZE)} more
+                <Icon name="arrowDown" size={16} strokeWidth={1.8} />
+              </button>
+            ) : (
+              <button
+                type="button"
+                id="portfolio-show-less"
+                className="btn btn-secondary portfolio-more-btn"
+                onClick={collapse}
+              >
+                Show less
+                <Icon
+                  name="arrowDown"
+                  size={16}
+                  strokeWidth={1.8}
+                  style={{ transform: 'rotate(180deg)' }}
+                />
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </section>
   )

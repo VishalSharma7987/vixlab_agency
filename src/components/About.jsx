@@ -1,6 +1,10 @@
 import { scrollToEl } from '../lib/smoothScroll'
+import { useReveal } from '../lib/motion'
+import SplitHeading from './SplitText'
 
 export default function About() {
+  const reveal = useReveal()
+
   const values = [
     'Direct communication',
     'Proven, boring tech',
@@ -10,6 +14,8 @@ export default function About() {
     'Support after launch',
   ]
 
+  const skills = ['AI Agents', 'Web Apps', 'Mobile', 'Automation']
+
   const milestones = [
     { year: '2024', text: 'VixLabs founded' },
     { year: '2024', text: 'First web and mobile builds delivered' },
@@ -18,57 +24,46 @@ export default function About() {
   ]
 
   return (
-    <section className="section about" id="about">
+    <section className="section about reveal-group" id="about" ref={reveal}>
       <div className="container">
         <div className="about-grid">
           {/* Visual Side */}
           <div className="about-visual">
             <div className="about-img-container">
               <div className="about-img-bg">
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
+                <div className="about-card">
                   <div className="about-avatar">VL</div>
-                  <div style={{ textAlign: 'center' }}>
-                    <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: '1.1rem', color: '#0f172a' }}>VixLabs Agency</div>
-                    <div style={{ fontSize: '0.85rem', color: '#64748b', marginTop: 4 }}>AI & Software Development</div>
+
+                  <div className="about-card-id">
+                    <div className="about-card-name">VixLabs Agency</div>
+                    <div className="about-card-role">AI &amp; Software Development</div>
                   </div>
-                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center', padding: '0 20px' }}>
-                    {['AI Agents', 'Web Apps', 'Mobile', 'Automation'].map(skill => (
-                      <span key={skill} style={{
-                        padding: '4px 12px',
-                        borderRadius: '100px',
-                        fontSize: '0.72rem',
-                        fontWeight: 500,
-                        background: 'rgba(99,102,241,0.12)',
-                        color: '#7c3aed',
-                        border: '1px solid rgba(99,102,241,0.2)'
-                      }}>{skill}</span>
+
+                  <div className="about-skills">
+                    {skills.map(skill => (
+                      <span key={skill} className="about-skill">{skill}</span>
                     ))}
                   </div>
 
                   {/* Timeline */}
-                  <div style={{ padding: '16px 24px', width: '100%' }}>
+                  <ul className="about-timeline">
                     {milestones.map((m, i) => (
-                      <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: i < milestones.length - 1 ? 12 : 0 }}>
-                        <div style={{
-                          width: 10, height: 10, borderRadius: '50%',
-                          background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-                          flexShrink: 0,
-                          boxShadow: '0 0 8px rgba(99,102,241,0.5)'
-                        }}></div>
-                        <div>
-                          <span style={{ fontSize: '0.75rem', color: '#4f46e5', fontWeight: 600 }}>{m.year} — </span>
-                          <span style={{ fontSize: '0.8rem', color: '#475569' }}>{m.text}</span>
-                        </div>
-                      </div>
+                      <li key={i} className="about-tl-item">
+                        <span className="about-tl-dot" aria-hidden="true"></span>
+                        <p className="about-tl-copy">
+                          <span className="about-tl-year">{m.year}</span>
+                          <span className="about-tl-text">{m.text}</span>
+                        </p>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               </div>
-            </div>
 
-            <div className="about-exp-badge">
-              <div className="about-exp-number">2024</div>
-              <div className="about-exp-text">Building<br/>since</div>
+              <div className="about-exp-badge">
+                <div className="about-exp-number">2024</div>
+                <div className="about-exp-text">Building<br />since</div>
+              </div>
             </div>
           </div>
 
@@ -79,8 +74,10 @@ export default function About() {
                 <span>◈</span> About VixLabs
               </div>
               <h2 className="section-title">
-                Turning ideas into<br />
-                <span className="gradient-text">working products</span>
+                <SplitHeading parts={['Turning ideas into']} />
+                <SplitHeading
+                  parts={[{ word: 'working products', className: 'gradient-text' }]}
+                />
               </h2>
             </div>
 
@@ -101,7 +98,7 @@ export default function About() {
               ))}
             </div>
 
-            <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
+            <div className="about-actions">
               <button
                 className="btn btn-primary"
                 onClick={() => scrollToEl('#contact')}

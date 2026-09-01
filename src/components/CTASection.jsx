@@ -1,5 +1,6 @@
 import Icon from './Icon'
 import { scrollToEl } from '../lib/smoothScroll'
+import { LINKEDIN_URL } from '../lib/contact'
 
 export default function CTASection() {
   const handleContact = () => {
@@ -11,26 +12,8 @@ export default function CTASection() {
       <div className="container">
         <div className="cta-box">
           {/* Decorative orbs */}
-          <div style={{
-            position: 'absolute',
-            width: '300px',
-            height: '300px',
-            top: '-100px',
-            right: '-50px',
-            background: 'radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%)',
-            borderRadius: '50%',
-            pointerEvents: 'none',
-          }}></div>
-          <div style={{
-            position: 'absolute',
-            width: '200px',
-            height: '200px',
-            bottom: '-50px',
-            left: '5%',
-            background: 'radial-gradient(circle, rgba(6,182,212,0.12) 0%, transparent 70%)',
-            borderRadius: '50%',
-            pointerEvents: 'none',
-          }}></div>
+          <div className="cta-orb cta-orb-1" aria-hidden="true"></div>
+          <div className="cta-orb cta-orb-2" aria-hidden="true"></div>
 
           <div style={{ position: 'relative', zIndex: 1 }}>
             <div className="section-label" style={{ margin: '0 auto 20px' }}>
@@ -48,41 +31,28 @@ export default function CTASection() {
             </p>
 
             <div className="cta-actions">
-              <button id="cta-start-project" className="btn btn-primary" onClick={handleContact} style={{ fontSize: '1rem', padding: '16px 32px' }}>
+              <button id="cta-start-project" className="btn btn-primary" onClick={handleContact}>
                 Start a project
               </button>
               <a
-                href="https://wa.me/917987693324"
-                id="cta-whatsapp"
+                href={LINKEDIN_URL}
+                id="cta-linkedin"
                 className="btn btn-secondary"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ fontSize: '1rem', padding: '16px 32px' }}
               >
-                Message on WhatsApp
+                Message on LinkedIn
               </a>
             </div>
 
-            <div style={{
-              marginTop: 40,
-              display: 'flex',
-              gap: 32,
-              justifyContent: 'center',
-              flexWrap: 'wrap',
-            }}>
+            <div className="cta-trust">
               {[
                 'First call is free',
                 'NDA on request',
                 'Fixed price or hourly, your call',
                 'You own the code',
               ].map((text, i) => (
-                <div key={i} style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  fontSize: '0.875rem',
-                  color: '#64748b',
-                }}>
+                <div key={i} className="cta-trust-item">
                   <Icon name="check" size={15} color="#10b981" strokeWidth={2} />
                   <span>{text}</span>
                 </div>

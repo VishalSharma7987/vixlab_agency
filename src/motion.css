@@ -227,6 +227,7 @@
   .reveal,
   .reveal-head,
   .reveal-group .reveal-item,
+  .portfolio-card-enter,
   .hero-in > *,
   .hero-visual-in {
     opacity: 1 !important;
@@ -621,4 +622,174 @@ body.has-custom-cursor .service-card {
   .ripple { display: none !important; }
 
   .preloader-curtain { transition: none !important; }
+}
+
+/* ===========================================================
+   Ambient background motion
+   ===========================================================
+   The orbs already carry a scroll parallax on `transform`. These use the
+   independent `translate` / `scale` properties instead, which compose with
+   that transform rather than overwriting it - animating `transform` here
+   would cancel the parallax on every frame.                            */
+
+.hero-orb-1 { animation: orb-drift-a 27s ease-in-out infinite; }
+.hero-orb-2 { animation: orb-drift-b 34s ease-in-out infinite; }
+.hero-orb-3 { animation: orb-breathe 19s ease-in-out infinite; }
+
+@keyframes orb-drift-a {
+  0%, 100% { translate: 0 0; scale: 1; }
+  50%      { translate: -50px 34px; scale: 1.09; }
+}
+
+@keyframes orb-drift-b {
+  0%, 100% { translate: 0 0; scale: 1; }
+  50%      { translate: 46px -28px; scale: 0.93; }
+}
+
+@keyframes orb-breathe {
+  0%, 100% { scale: 1; opacity: 1; }
+  50%      { scale: 1.14; opacity: 0.72; }
+}
+
+/* ===========================================================
+   Animated gradient
+   ===========================================================
+   The stop list is static, so the sweep comes from moving an
+   oversized background box behind the clipped text.                    */
+
+.gradient-text,
+.section-title .gradient-text {
+  background-size: 220% 220%;
+  animation: gradient-pan 9s ease infinite;
+}
+
+.btn-primary {
+  background-size: 180% 180%;
+  animation: gradient-pan 11s ease infinite;
+}
+
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* ===========================================================
+   Scroll-triggered headline split
+   ===========================================================
+   The hero plays on load. A heading further down the page has to wait
+   for its section, so the animation is held until the surrounding
+   reveal-group is marked in-view.                                      */
+
+.split-scroll .split-char,
+.split-scroll .split-word {
+  animation: none;
+  transform: translateY(105%);
+  opacity: 0;
+}
+
+.reveal-group.in-view .split-scroll .split-char,
+.reveal-group.in-view .split-scroll .split-word {
+  animation: char-rise 0.72s cubic-bezier(0.22, 0.7, 0.25, 1) forwards;
+  animation-delay: calc(var(--c, 0) * 20ms + 0.12s);
+}
+
+/* ===========================================================
+   Scroll progress
+   =========================================================== */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 200;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-progress-fill {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(var(--progress, 0));
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #4f46e5, #7c3aed, #0891b2);
+  will-change: transform;
+}
+
+/* ===========================================================
+   Process trail - self-drawing connector
+   =========================================================== */
+
+.process-steps { position: relative; }
+
+.process-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Cards sit above the line so it reads as passing behind them. */
+.process-step { z-index: 1; }
+
+.process-trail-path {
+  fill: none;
+  stroke: url(#process-trail-gradient);
+  stroke-width: 2;
+  stroke-linecap: round;
+  /* dasharray and dashoffset are written from JS once the real path
+     length is known. */
+}
+
+/* ===========================================================
+   Self-drawing service icons
+   ===========================================================
+   Icon shapes carry pathLength="1", so one dash length covers any shape
+   regardless of its real perimeter.                                    */
+
+.service-icon-wrap svg > * {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.service-card:hover .service-icon-wrap svg > * {
+  animation: icon-draw 0.75s cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+
+@keyframes icon-draw {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* ===========================================================
+   Reduced motion for everything above
+   =========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb-1,
+  .hero-orb-2,
+  .hero-orb-3,
+  .gradient-text,
+  .section-title .gradient-text,
+  .btn-primary {
+    animation: none !important;
+  }
+
+  .hero-orb-3 { scale: 1 !important; opacity: 1 !important; }
+
+  .split-scroll .split-char,
+  .split-scroll .split-word {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .service-card:hover .service-icon-wrap svg > * { animation: none !important; }
+
+  /* The trail is still drawn, just not scrubbed. */
+  .process-trail-path { stroke-dashoffset: 0 !important; }
 }

@@ -1,22 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useParallax, useMagnetic, useCountUp } from '../lib/motion'
 import { scrollToEl } from '../lib/smoothScroll'
-
-/* Splits a phrase into per-character spans so the headline can rise
-   letter by letter. `from` keeps the stagger running across lines. */
-function Split({ text, from = 0 }) {
-  let n = from
-  return text.split('').map((ch, i) => {
-    if (ch === ' ') return <span className="split-space" key={i} />
-    const el = (
-      <span className="split-char" style={{ '--c': n }} key={i}>
-        {ch}
-      </span>
-    )
-    n += 1
-    return el
-  })
-}
+import { SplitChars as Split } from './SplitText'
 
 function Stat({ value, label }) {
   const ref = useCountUp(value)

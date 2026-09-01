@@ -13,6 +13,7 @@ import Footer from './components/Footer'
 import Preloader from './components/Preloader'
 import Cursor from './components/Cursor'
 import Marquee from './components/Marquee'
+import ScrollProgress from './components/ScrollProgress'
 import { initSmoothScroll, destroySmoothScroll, getLenis } from './lib/smoothScroll'
 import 'lenis/dist/lenis.css'
 import './index.css'
@@ -59,6 +60,7 @@ function App() {
     <>
       {loading && <Preloader onDone={() => setLoading(false)} />}
       <Cursor />
+      <ScrollProgress />
 
       <div className="app" aria-hidden={loading ? 'true' : undefined}>
         <div className="noise-overlay"></div>

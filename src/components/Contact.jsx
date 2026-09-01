@@ -1,13 +1,16 @@
 import { useState } from 'react'
 import emailjs from '@emailjs/browser'
 import Icon from './Icon'
+import { EMAIL, EMAIL_HREF, LINKEDIN_URL } from '../lib/contact'
+import { useReveal } from '../lib/motion'
+import SplitHeading from './SplitText'
 
 const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
 const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
 const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 
 const ERROR_MESSAGE =
-  'Sorry, your enquiry could not be sent. Please try again or contact us directly on WhatsApp.'
+  `Sorry, your enquiry could not be sent. Please try again or email us directly at ${EMAIL}.`
 
 const EMPTY_FORM = {
   firstName: '',
@@ -20,6 +23,7 @@ const EMPTY_FORM = {
 }
 
 export default function Contact() {
+  const reveal = useReveal()
   const [formData, setFormData] = useState(EMPTY_FORM)
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -64,26 +68,18 @@ export default function Contact() {
     {
       icon: 'mail',
       label: 'Email',
-      value: 'info.vixlab@gmail.com',
-      href: 'mailto:info.vixlab@gmail.com',
+      value: EMAIL,
+      href: EMAIL_HREF,
       color: '#4f46e5',
       bg: 'rgba(99,102,241,0.12)',
     },
     {
-      icon: 'phone',
-      label: 'Phone',
-      value: '+91 79876 93324',
-      href: 'tel:+917987693324',
-      color: '#047857',
-      bg: 'rgba(16,185,129,0.12)',
-    },
-    {
-      icon: 'message',
-      label: 'WhatsApp',
-      value: 'Usually the fastest way',
-      href: 'https://wa.me/917987693324',
-      color: '#128c7e',
-      bg: 'rgba(37,211,102,0.1)',
+      icon: 'linkedin',
+      label: 'LinkedIn',
+      value: 'Message us directly',
+      href: LINKEDIN_URL,
+      color: '#0a66c2',
+      bg: 'rgba(10,102,194,0.1)',
     },
     {
       icon: 'clock',
@@ -97,12 +93,17 @@ export default function Contact() {
 
  
   return (
-    <section className="section contact" id="contact">
+    <section className="section contact reveal-group" id="contact" ref={reveal}>
       <div className="container">
         <div className="section-header">
           <div className="section-label"><span>◈</span> Get In Touch</div>
           <h2 className="section-title">
-            Tell us about <span className="gradient-text">the project</span>
+            <SplitHeading
+              parts={[
+                'Tell us about ',
+                { word: 'the project', className: 'gradient-text' },
+              ]}
+            />
           </h2>
           <p className="section-description">
             The more detail you give us, the more useful our first reply will be. We answer every enquiry within one working day.
@@ -114,7 +115,7 @@ export default function Contact() {
           <div className="contact-info">
             <div className="contact-info-title">Prefer to skip the form?</div>
             <div className="contact-info-desc">
-              Email or WhatsApp works just as well. You will get a reply from one of us, not an autoresponder.
+              Email or LinkedIn works just as well. You will get a reply from one of us, not an autoresponder.
             </div>
 
             <div className="contact-items">
@@ -130,7 +131,7 @@ export default function Contact() {
                   <div className="contact-item-icon" style={{ background: item.bg }}>
                     <Icon name={item.icon} size={20} color={item.color} />
                   </div>
-                  <div>
+                  <div className="contact-item-text">
                     <div className="contact-item-label">{item.label}</div>
                     <div className="contact-item-value">{item.value}</div>
                   </div>
@@ -159,7 +160,7 @@ export default function Contact() {
                   Thanks, that came through
                 </h3>
                 <p style={{ color: '#64748b', lineHeight: 1.7 }}>
-                  One of us will read it properly and get back to you within a working day. If it is urgent, WhatsApp is faster.
+                  One of us will read it properly and get back to you within a working day. If it is urgent, message us on LinkedIn.
                 </p>
                 <button
                   className="btn btn-secondary"

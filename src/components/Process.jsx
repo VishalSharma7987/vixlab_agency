@@ -1,4 +1,7 @@
+import { useRef } from 'react'
 import { useReveal } from '../lib/motion'
+import SplitHeading from './SplitText'
+import ProcessTrail from './ProcessTrail'
 const steps = [
   {
     number: '01',
@@ -40,6 +43,7 @@ const steps = [
 
 export default function Process() {
   const reveal = useReveal()
+  const stepsRef = useRef(null)
 
   return (
     <section className="section process reveal-group" id="process" ref={reveal}>
@@ -47,14 +51,24 @@ export default function Process() {
         <div className="section-header reveal-head">
           <div className="section-label"><span>◈</span> How We Work</div>
           <h2 className="section-title">
-            Six steps, <span className="gradient-text">no surprises</span>
+            <SplitHeading
+              parts={[
+                'Six steps, ',
+                { word: 'no surprises', className: 'gradient-text' },
+              ]}
+            />
           </h2>
           <p className="section-description">
             Nothing exotic here. It is the sequence we have settled on because it catches the expensive misunderstandings early, while they are still cheap to fix.
           </p>
         </div>
 
-        <div className="process-steps">
+        <div className="process-steps" ref={stepsRef}>
+          <ProcessTrail
+            containerRef={stepsRef}
+            markerSelector=".process-number"
+            count={steps.length}
+          />
           {steps.map((step, i) => (
             <div key={i} className="glass-card process-step reveal-item" id={`process-step-${i}`} style={{ '--i': i }}>
               <div

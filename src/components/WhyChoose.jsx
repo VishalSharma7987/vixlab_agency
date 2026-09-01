@@ -1,5 +1,6 @@
 import Icon from './Icon'
 import { useReveal, useCardTilt } from '../lib/motion'
+import SplitHeading from './SplitText'
 
 const reasons = [
   {
@@ -56,8 +57,12 @@ export default function WhyChoose() {
         <div className="section-header reveal-head">
           <div className="section-label"><span>◈</span> Why VixLabs</div>
           <h2 className="section-title">
-            Why clients{' '}
-            <span className="gradient-text">stay with us</span>
+            <SplitHeading
+              parts={[
+                'Why clients ',
+                { word: 'stay with us', className: 'gradient-text' },
+              ]}
+            />
           </h2>
           <p className="section-description">
             Most of our work comes from repeat clients and referrals. These are the reasons they give.

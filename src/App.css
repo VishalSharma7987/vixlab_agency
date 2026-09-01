@@ -180,7 +180,12 @@
 .navbar-hamburger {
   display: none;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 5px;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
   background: none;
   border: none;
   cursor: pointer;
@@ -222,6 +227,11 @@
   padding: 100px 24px 40px;
   flex-direction: column;
   gap: 8px;
+  /* Short viewports (landscape phones) run the links past the bottom edge,
+     and the panel is fixed so the page behind it cannot scroll them back. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .mobile-menu.open {
@@ -251,9 +261,38 @@
   justify-content: center;
 }
 
+/* `.mobile-menu a` also forces display:block, which quietly kills the
+   button's own flex centring. */
+.mobile-menu a.btn {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.mobile-menu a.btn-primary {
+  color: #fff;
+  border-color: transparent;
+}
+
+.mobile-menu a.btn-primary:hover {
+  color: #fff;
+  background: var(--gradient-primary);
+  border-color: transparent;
+}
+
 @media (max-width: 900px) {
   .navbar-nav, .navbar-actions .btn-secondary { display: none; }
   .navbar-hamburger { display: flex; }
+  .navbar-inner { gap: 12px; }
+}
+
+@media (max-width: 420px) {
+  .navbar-inner { gap: 8px; }
+  .navbar-logo { gap: 8px; }
+  .navbar-logo-icon { width: 34px; height: 34px; }
+  .navbar-logo-text { font-size: 1.15rem; }
+  .navbar-actions { gap: 8px; }
+  .navbar-cta { padding: 8px 14px; font-size: 0.8rem; }
 }
 
 /* ===========================
@@ -261,6 +300,9 @@
    =========================== */
 .hero {
   min-height: 100vh;
+  /* svh, not vh: on mobile browsers vh is the tall viewport, so the hero
+     hangs under the address bar until it retracts. */
+  min-height: 100svh;
   display: flex;
   align-items: center;
   position: relative;
@@ -546,7 +588,6 @@
 }
 
 @media (max-width: 480px) {
-  .hero-visual { display: none; }
   .hero-card-main { width: 280px; }
 }
 
@@ -642,12 +683,48 @@
   }
 
   .hero-stats {
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 12px;
+    width: 100%;
+  }
+
+  .hero-stat { align-items: center; text-align: center; }
+  .hero-stat-label { font-size: 0.72rem; line-height: 1.35; }
+
+  .hero-stat-value { font-size: 1.5rem; }
+
+  .hero-visual {
+    height: auto;
+    padding: 4px 0 8px;
   }
 
   .hero-card-main {
-    width: 260px;
+    width: 100%;
+    max-width: 320px;
+    padding: 20px 20px 40px;
+    border-radius: 20px;
+  }
+
+  .hero-mini-stat { padding: 12px 8px; }
+  .hero-mini-stat-value { font-size: 1.25rem; }
+
+  .hero-floating-badge {
+    font-size: 0.72rem;
+    padding: 8px 11px;
+    border-radius: 12px;
+  }
+
+  /* Badges hang off the card on desktop. At this width there is no room
+     beside it, so they overlap the card's own corners instead. */
+  .hero-floating-badge-1 {
+    top: 8px;
+    right: -4px;
+  }
+
+  .hero-floating-badge-2 {
+    bottom: 14px;
+    left: -4px;
   }
 
   .hero-floating-badge-3 {
@@ -670,25 +747,41 @@
 
 .about-visual {
   position: relative;
+  min-width: 0;
 }
 
+/* Deliberately not clipping here: the badge is anchored to this box and is
+   meant to hang outside its right edge on desktop. The rounded corner is
+   clipped by .about-img-bg instead. */
 .about-img-container {
   position: relative;
   border-radius: 24px;
-  overflow: hidden;
-  aspect-ratio: 4/5;
-  max-height: 520px;
 }
 
+/* Height comes from the content, with a floor so the desktop card keeps its
+   tall portrait proportion. A fixed aspect-ratio here is what clipped the
+   timeline once the column narrowed. */
 .about-img-bg {
   width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, rgba(99,102,241,0.15) 0%, rgba(139,92,246,0.1) 50%, rgba(6,182,212,0.1) 100%);
+  min-height: 520px;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 32px 20px;
+  background: linear-gradient(135deg, rgba(99,102,241,0.15) 0%, rgba(139,92,246,0.1) 50%, rgba(6,182,212,0.1) 100%);
   border: 1px solid rgba(15,23,42,0.10);
   border-radius: 24px;
+  overflow: hidden;
+}
+
+.about-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 340px;
+  min-width: 0;
 }
 
 .about-avatar {
@@ -701,15 +794,98 @@
   justify-content: center;
   font-size: 3rem;
   font-weight: 800;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-display);
   color: white;
+  flex-shrink: 0;
   box-shadow: 0 0 40px rgba(99,102,241,0.4);
+}
+
+.about-card-id {
+  text-align: center;
+}
+
+.about-card-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #0f172a;
+}
+
+.about-card-role {
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.about-skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.about-skill {
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  background: rgba(99,102,241,0.12);
+  color: #7c3aed;
+  border: 1px solid rgba(99,102,241,0.2);
+  white-space: nowrap;
+}
+
+.about-timeline {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 8px 4px 0;
+}
+
+.about-tl-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.about-tl-dot {
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(99,102,241,0.5);
+}
+
+.about-tl-copy {
+  min-width: 0;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.about-tl-year {
+  font-size: 0.75rem;
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+.about-tl-year::after {
+  content: ' — ';
+}
+
+.about-tl-text {
+  font-size: 0.8rem;
+  color: #475569;
 }
 
 .about-exp-badge {
   position: absolute;
-  right: -20px;
-  bottom: 40px;
+  right: -22px;
+  top: -22px;
   background: rgba(255,255,255,0.92);
   border: 1px solid rgba(99,102,241,0.3);
   border-radius: 16px;
@@ -717,13 +893,14 @@
   text-align: center;
   backdrop-filter: blur(20px);
   box-shadow: 0 8px 32px rgba(15,23,42,0.08);
-   animation: float 4s ease-in-out infinite;
+  animation: float 4s ease-in-out infinite;
 }
 
 .about-exp-number {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-display);
   font-size: 2.5rem;
   font-weight: 800;
+  line-height: 1.1;
   background: linear-gradient(135deg, #6366f1, #7c3aed);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -739,6 +916,7 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  min-width: 0;
 }
 
 .about-description {
@@ -749,7 +927,7 @@
 
 .about-values {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
 }
 
@@ -775,25 +953,99 @@
   box-shadow: 0 0 6px var(--accent-primary);
 }
 
-
-@media (max-width: 900px) {
-  .about-avatar {
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+.about-actions {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3rem;
-  font-weight: 800;
-  font-family: 'Space Grotesk', sans-serif;
-  color: white;
-  box-shadow: 0 0 40px rgba(99,102,241,0.4);
+  gap: 14px;
+  flex-wrap: wrap;
 }
-  .about-grid { grid-template-columns: 1fr; gap: 40px; }
-  .about-visual { max-width: 400px; margin: 0 auto; }
-  
+
+/* --- Tablet and down: single column, badge docks inside the card --- */
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .about-visual {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .about-img-bg {
+    min-height: 0;
+    padding: 58px 20px 32px;
+  }
+
+  .about-avatar {
+    width: 88px;
+    height: 88px;
+    font-size: 2.1rem;
+  }
+
+  /* Hanging off the right edge is a desktop move. In a narrow column it
+     covered the timeline and pushed past the viewport, so it becomes a
+     corner stamp instead - clear of the centred avatar, inside the bounds. */
+  .about-exp-badge {
+    top: 14px;
+    right: 14px;
+    bottom: auto;
+    padding: 8px 12px;
+    border-radius: 14px;
+    animation: none;
+  }
+
+  .about-exp-number { font-size: 1.35rem; }
+  .about-exp-text { font-size: 0.6rem; line-height: 1.3; }
+}
+
+@media (max-width: 480px) {
+  .about-grid { gap: 36px; }
+  .about-text { gap: 20px; }
+
+  .about-img-bg {
+    padding: 54px 14px 26px;
+    border-radius: 20px;
+  }
+
+  .about-img-container { border-radius: 20px; }
+
+  .about-card { gap: 14px; }
+
+  .about-avatar {
+    width: 76px;
+    height: 76px;
+    font-size: 1.8rem;
+  }
+
+  .about-card-name { font-size: 1rem; }
+  .about-card-role { font-size: 0.8rem; }
+
+  .about-skills { gap: 6px; }
+  .about-skill { font-size: 0.68rem; padding: 4px 10px; }
+
+  .about-timeline { gap: 10px; padding-top: 4px; }
+  .about-tl-item { gap: 10px; }
+  .about-tl-dot { width: 8px; height: 8px; margin-top: 6px; }
+  .about-tl-year { font-size: 0.72rem; }
+  .about-tl-text { font-size: 0.78rem; }
+
+  .about-exp-badge {
+    top: 10px;
+    right: 10px;
+    padding: 7px 11px;
+    border-radius: 12px;
+  }
+  .about-exp-number { font-size: 1.2rem; }
+
+  .about-description { font-size: 0.95rem; line-height: 1.75; }
+  .about-values { gap: 10px; }
+  .about-value-item { padding: 11px 14px; font-size: 0.85rem; }
+
+  .about-actions { gap: 10px; }
+  .about-actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
 }
 
 /* ===========================
@@ -805,7 +1057,7 @@
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 20px;
 }
 
@@ -1061,8 +1313,53 @@
 
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
   gap: 24px;
+}
+
+/* Show more / show less */
+.portfolio-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.portfolio-more-count {
+  font-size: 0.82rem;
+  color: #64748b;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+.portfolio-more-btn {
+  gap: 8px;
+}
+
+.portfolio-more-btn svg {
+  transition: transform 0.2s ease;
+}
+
+.portfolio-more-btn:hover svg {
+  transform: translateY(2px);
+}
+
+/* Show less points up, so nudge it the other way. */
+#portfolio-show-less:hover svg {
+  transform: rotate(180deg) translateY(2px);
+}
+
+/* Cards added by "Show more" land in a group that has already revealed,
+   so they get their own entrance rather than a transition that never runs. */
+@keyframes portfolio-card-in {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+.portfolio-card-enter {
+  animation: portfolio-card-in 0.5s cubic-bezier(0.22, 0.7, 0.25, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 55ms);
 }
 
 .portfolio-card {
@@ -1317,9 +1614,38 @@
   color: #0f172a;
 }
 
-.testimonial-role {
-  font-size: 0.775rem;
+.testimonial-stats {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 32px;
+  background: rgba(99,102,241,0.05);
+  border: 1px solid rgba(99,102,241,0.12);
+  border-radius: 20px;
+}
+
+.testimonial-stat {
+  text-align: center;
+  min-width: 0;
+}
+
+.testimonial-stat-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.testimonial-stat-label {
+  font-size: 0.8rem;
   color: #64748b;
+  margin-top: 4px;
+  line-height: 1.4;
 }
 
 @media (max-width: 900px) {
@@ -1328,6 +1654,19 @@
 
 @media (max-width: 600px) {
   .testimonials-grid { grid-template-columns: 1fr; }
+
+  /* Four columns leaves ~70px a cell on a phone - the labels shred. */
+  .testimonial-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 12px;
+    padding: 26px 18px;
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .testimonial-stat-value { font-size: 1.7rem; }
+  .testimonial-stat-label { font-size: 0.75rem; }
 }
 
 /* ===========================
@@ -1377,6 +1716,100 @@
   gap: 14px;
   justify-content: center;
   flex-wrap: wrap;
+}
+
+.cta-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cta-orb-1 {
+  width: 300px;
+  height: 300px;
+  top: -100px;
+  right: -50px;
+  background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+}
+
+.cta-orb-2 {
+  width: 200px;
+  height: 200px;
+  bottom: -50px;
+  left: 5%;
+  background: radial-gradient(circle, rgba(6,182,212,0.12) 0%, transparent 70%);
+}
+
+/* Sizing moved off the inline style attributes so the breakpoints below
+   can actually reach these buttons. */
+.cta-actions .btn {
+  font-size: 1rem;
+  padding: 16px 32px;
+}
+
+.cta-trust {
+  margin-top: 40px;
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.cta-trust-item svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .cta-section { padding: 60px 0; }
+  .cta-box { padding: 44px 26px; }
+  .cta-desc { font-size: 1rem; margin-bottom: 26px; }
+  .cta-trust { gap: 14px 24px; margin-top: 30px; }
+}
+
+@media (max-width: 480px) {
+  .cta-section { padding: 44px 0; }
+
+  .cta-box {
+    padding: 34px 18px;
+    border-radius: 22px;
+  }
+
+  .cta-desc { font-size: 0.95rem; }
+
+  /* Centred wrapping turns into a ragged one-and-a-half-per-line mess at
+     this width. A left-aligned 2-up grid keeps the checkmarks in a column. */
+  .cta-trust {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    text-align: left;
+  }
+
+  .cta-trust-item {
+    align-items: flex-start;
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  .cta-trust-item svg { margin-top: 2px; }
+
+  .cta-actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+    font-size: 0.95rem;
+    padding: 14px 20px;
+  }
+
+  .cta-orb-1 { width: 200px; height: 200px; top: -70px; right: -40px; }
+  .cta-orb-2 { width: 150px; height: 150px; }
 }
 
 /* ===========================
@@ -1525,6 +1958,23 @@
 @media (max-width: 900px) {
   .contact-grid { grid-template-columns: 1fr; gap: 40px; }
   .contact-form-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .contact-grid { gap: 32px; }
+  .contact-info { gap: 22px; }
+  .contact-info-title { font-size: 1.3rem; }
+  .contact-form { padding: 24px 18px; border-radius: 18px; }
+  .contact-item { padding: 14px; gap: 12px; }
+
+  /* Long addresses are the usual culprit for a phone-width horizontal
+     scrollbar - let them break rather than push the card wider. */
+  .contact-item-value {
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-item-text { min-width: 0; }
 }
 
 /* ===========================
@@ -1699,6 +2149,108 @@
 }
 
 @media (max-width: 600px) {
-  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer { padding: 44px 0 24px; }
+
+  /* Single column on phones, so centre the whole stack. */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-bottom: 32px;
+    text-align: center;
+  }
+
+  .footer-brand { align-items: center; }
+  .footer-brand-logo { justify-content: center; }
+  .footer-brand-desc { max-width: 420px; margin: 0 auto; }
+  .footer-social { justify-content: center; }
+
+  .footer-links li a { justify-content: center; }
+  /* The hover chevron would nudge centred text sideways. */
+  .footer-links li a::before { display: none; }
+
+  .footer-contact-item {
+    justify-content: center;
+    align-items: center;
+    overflow-wrap: anywhere;
+  }
+  .footer-contact-item svg { margin-top: 0; }
+
   .footer-bottom { flex-direction: column; text-align: center; }
+  .footer-legal { justify-content: center; flex-wrap: wrap; gap: 8px 16px; }
+
+  /* ~20px tall links are a fiddly target on a phone. */
+  .footer-links { gap: 2px; }
+  .footer-links li a { padding: 7px 0; }
+  .footer-legal a { padding: 7px 4px; }
+  .footer-contact-item a { padding: 5px 0; }
+}
+
+/* ===========================
+   Mobile polish
+   Last in the file on purpose: several of these override rules written
+   earlier at a *narrower* breakpoint, and source order decides ties.
+   =========================== */
+
+@media (max-width: 768px) {
+  .section-header { margin-bottom: 40px; }
+
+  .footer-links { gap: 2px; }
+  .footer-links li a { padding: 7px 0; }
+  .footer-legal a { padding: 7px 4px; }
+  .footer-contact-item a { padding: 5px 0; }
+
+  /* Under 16px, iOS Safari zooms the page in when a field takes focus and
+     never zooms back out. */
+  .form-input,
+  .form-textarea,
+  .form-select {
+    font-size: 16px;
+    padding: 13px 15px;
+  }
+
+  .form-textarea { min-height: 120px; }
+}
+
+@media (max-width: 480px) {
+  .section-header { margin-bottom: 32px; }
+  .section-header .section-description { font-size: 1rem; }
+  .section-description { font-size: 1rem; }
+
+  .services-grid,
+  .why-grid,
+  .process-steps,
+  .portfolio-grid { gap: 16px; }
+
+  .service-card,
+  .why-card,
+  .process-step,
+  .testimonial-card { padding: 22px 18px; }
+
+  .service-icon-wrap { width: 46px; height: 46px; border-radius: 12px; }
+  .why-icon-wrap { width: 56px; height: 56px; border-radius: 16px; }
+  .process-number { width: 48px; height: 48px; font-size: 1rem; }
+
+  .portfolio-img,
+  .portfolio-img-placeholder { height: 180px; }
+
+  .portfolio-info { padding: 18px 16px; }
+
+  .marquee { padding: 16px 0; }
+  .marquee-item { gap: 18px; padding-right: 18px; }
+
+  .contact-social-link { width: 38px; height: 38px; }
+}
+
+/* Very small handsets (Galaxy S8-era, 360px and under) */
+@media (max-width: 380px) {
+  .about-values { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 360px) {
+  .container { padding: 0 14px; }
+  .hero-title { font-size: 1.55rem; }
+  .about-tl-text { font-size: 0.75rem; }
+  .cta-trust { grid-template-columns: 1fr; }
+  .testimonial-stat-value { font-size: 1.5rem; }
+  .btn { padding: 12px 18px; font-size: 0.875rem; }
 }
